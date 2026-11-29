@@ -10,6 +10,16 @@ Los apartados siguen los del inglés: `### Añadido`, `### Cambiado`,
 Cada entrada cabe en una línea corta que dice lo que gana el jugador; el
 porqué queda en los commits y en `docs/DECISIONS.md`.
 
+## [Unreleased]
+
+### Añadido
+
+- La ventana de guías tiene una rama Guías: las guías, tutoriales, páginas de oficios y de armas legendarias de Papycha, ordenadas por tema, y cinco misiones que faltaban en la lista (Troubles à Bonta, Troubles à Brâkmar, La fête aux tire-fesses, La source des sentiments, Vols à la charrette).
+
+### Cambiado
+
+- La búsqueda de guías también encuentra una misión por su PNJ inicial o sus objetivos («kanniboul» encuentra «T'as les boules»), una mazmorra por su jefe, su PNJ o su llave, y una guía por su tema. Los títulos que coinciden siguen saliendo primero; los demás dicen por qué se encontraron.
+
 ## [0.15.6] - 2026-11-27
 
 ### Añadido

@@ -11,6 +11,16 @@ Les rubriques suivent celles de l'anglais : `### Ajouté`, `### Modifié`,
 Une entrée tient en une ligne courte qui dit ce que le joueur y gagne ; le
 pourquoi reste dans les commits et dans `docs/DECISIONS.md`.
 
+## [Unreleased]
+
+### Ajouté
+
+- La fenêtre des guides a une branche Guides : les guides, tutoriels, pages de métiers et d'armes légendaires de Papycha, rangés par sujet, et cinq quêtes qui manquaient à la liste (Troubles à Bonta, Troubles à Brâkmar, La fête aux tire-fesses, La source des sentiments, Vols à la charrette).
+
+### Modifié
+
+- La recherche des guides trouve aussi une quête par son PNJ de départ ou ses objectifs (« kanniboul » trouve « T'as les boules »), un donjon par son boss, son PNJ ou sa clef, et un guide par son sujet. Les titres qui correspondent passent toujours en premier ; les autres disent pourquoi ils sont trouvés.
+
 ## [0.15.6] - 2026-11-27
 
 ### Ajouté

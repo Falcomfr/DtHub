@@ -12622,3 +12622,36 @@ le principal n'est pas 0, la section ne s'affichera pas : rien ne casse.
 **Limite connue.** « Réactiver » vit sur la ligne de l'original. Si le joueur
 le désinstalle après avoir coupé GOS, il ne peut le remettre qu'à la main
 (`adb shell pm enable com.samsung.android.game.gos`).
+
+## D238 - Les guides de Papycha et une recherche au-delà des titres
+
+**Date** : 2026-11-29. Complète D199.
+
+Un joueur disait qu'il manquait « la quête de Kanniboul ». Rien ne manquait au
+catalogue : c'est « T'as les boules », que la recherche ne trouvait pas parce
+qu'elle ne lit que les titres. Il pensait au guide « Comment obtenir un Masque
+Kanniboul », une page que l'API publique de Papycha ne sert pas, comme une
+centaine d'autres (guides, tutoriels, métiers, armes légendaires) et cinq
+quêtes.
+
+**Choix.** Avec l'accord de Papycha, confirmé par l'utilisateur le 29/11/2026,
+la liste de ces pages est relevée une fois (titre et adresse, jamais le
+contenu), rangée à la main en dix rubriques, et embarquée
+(`assets/papycha-guides.json`). Elle se pose sur le catalogue à chaque
+construction de la vue, sans jamais entrer dans le cache : une version qui la
+change change ce que voit chaque joueur. Un guide que l'API sert comme chemin
+n'apparaît qu'une fois, sous Guides ; une quête que l'API sert l'emporte sur
+celle de la liste. Les cinq quêtes portent l'identifiant de leur article, pour
+le suivi.
+
+La recherche lit aussi le PNJ de départ et les objectifs du jeu d'une quête
+(dans la langue de l'interface, sans nouvelle requête au serveur du jeu), le
+boss, le PNJ et la clef d'un donjon, la rubrique d'un guide. Les titres qui
+correspondent restent devant ; les autres disent pourquoi ils sont trouvés.
+La zone d'une quête ne la fait toujours pas trouver (voir le commentaire de
+`QuestSearch.Matches`).
+
+**Écarté.** Lire le plan du site à chaque lancement : rangement fragile par
+règles sur les adresses, et plus de lecture du site que l'accord n'en
+demande.
+

@@ -17,6 +17,16 @@ French or Spanish, and the French one is what the Discord channel receives. The
 Keep each entry to one short line saying what the player gets; the why
 belongs in the commits and in `docs/DECISIONS.md`.
 
+## [Unreleased]
+
+### Added
+
+- The guides window has a Guides branch: Papycha's guides, tutorials, job and legendary weapon pages, filed by subject, and five quests the list lacked (Troubles à Bonta, Troubles à Brâkmar, La fête aux tire-fesses, La source des sentiments, Vols à la charrette).
+
+### Changed
+
+- The guides search also finds a quest by its starting NPC or its objectives ("kanniboul" finds « T'as les boules »), a dungeon by its boss, NPC or key, and a guide by its subject. Titles that match still come first; the others say why they were found.
+
 ## [0.15.6] - 2026-11-27
 
 ### Added
