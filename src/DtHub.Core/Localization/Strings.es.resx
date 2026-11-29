@@ -3632,4 +3632,7 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   <data name="GuideHeadingEvents" xml:space="preserve">
     <value>Eventos y lugares</value>
   </data>
+  <data name="HintReason" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
 </root>

@@ -3632,4 +3632,7 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="GuideHeadingEvents" xml:space="preserve">
     <value>Events and places</value>
   </data>
+  <data name="HintReason" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
 </root>

@@ -243,7 +243,7 @@ public class QuestSearchTests
         var trouve = QuestSearch.Search([Boules], [], [], [], "kanniboul", questHints: Indices);
 
         Assert.Equal(Boules, Assert.Single(trouve.Quests));
-        Assert.Equal($"{Strings.Get("HintObjective")} : Donjon Kanniboul", trouve.Reasons[Boules.Url]);
+        Assert.Equal(Strings.Format("HintReason", Strings.Get("HintObjective"), "Donjon Kanniboul"), trouve.Reasons[Boules.Url]);
     }
 
     [Fact]
@@ -281,7 +281,7 @@ public class QuestSearchTests
         var trouve = QuestSearch.Search([], [], [donjon], [], "jorbak");
 
         Assert.Single(trouve.Dungeons);
-        Assert.Equal($"{Strings.Get("HintBoss")} : Jorbak", trouve.Reasons[donjon.Url]);
+        Assert.Equal(Strings.Format("HintReason", Strings.Get("HintBoss"), "Jorbak"), trouve.Reasons[donjon.Url]);
     }
 
     [Fact]

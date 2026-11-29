@@ -267,7 +267,7 @@ public static class QuestSearch
 
     private static IReadOnlyList<SearchHint> HintsOf(DungeonSummary dungeon) =>
     [
-        .. new[] { ("HintBoss", dungeon.Boss), ("HintNpc", dungeon.Person), ("HintKey", dungeon.Key) }
+        .. new[] { ("HintNpc", dungeon.Person), ("HintKey", dungeon.Key), ("HintBoss", dungeon.Boss) }
             .Where(h => h.Item2.Length > 0)
             .Select(h => new SearchHint(Strings.Get(h.Item1), h.Item2)),
     ];
@@ -308,7 +308,7 @@ public static class QuestSearch
             }
 
             var hint = hints.First(h => h.Key.Contains(missing[0], StringComparison.Ordinal));
-            reasons[urlOf(row)] = $"{hint.Label} : {hint.Text}";
+            reasons[urlOf(row)] = Strings.Format("HintReason", hint.Label, hint.Text);
 
             yield return (row, 2);
         }

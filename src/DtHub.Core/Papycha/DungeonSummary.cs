@@ -58,9 +58,9 @@ public sealed record DungeonSummary
     /// </summary>
     public string SoulStone { get; init; } = string.Empty;
 
-    /// <summary>True if a key is required.</summary>
     /// <summary>The boss, as the API names it; empty in a catalogue merged before it was kept.</summary>
     public string Boss { get; init; } = string.Empty;
 
+    /// <summary>True if a key is required.</summary>
     public bool NeedsKey => Key.Length > 0;
 }

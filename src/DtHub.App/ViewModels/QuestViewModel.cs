@@ -2209,7 +2209,7 @@ public sealed partial class QuestViewModel : ObservableObject, IDisposable
 
             foreach (var objective in facts.Objectives)
             {
-                foreach (var text in ObjectiveNames(objective))
+                foreach (var text in TouchObjectiveText.Names(objective, _monsterNames, _itemNames))
                 {
                     hints.Add(new SearchHint(label, text));
                 }
@@ -2225,29 +2225,6 @@ public sealed partial class QuestViewModel : ObservableObject, IDisposable
         }
 
         return result;
-    }
-
-    /// <summary>The names an objective holds: its text, the monster or item it names.</summary>
-    private IEnumerable<string> ObjectiveNames(TouchObjective objective)
-    {
-        if (objective.Text is { Length: > 0 } text)
-        {
-            yield return text;
-        }
-
-        var p = objective.Parameters;
-        var named = objective.TypeId switch
-        {
-            6 or 7 or 14 when p.Length > 0 => _monsterNames.GetValueOrDefault(p[0]),
-            12 when p.Length > 1 => _monsterNames.GetValueOrDefault(p[1]),
-            2 or 3 when p.Length > 1 => _itemNames.GetValueOrDefault(p[1]),
-            _ => null,
-        };
-
-        if (named is { Length: > 0 })
-        {
-            yield return named;
-        }
     }
 
     /// <summary>

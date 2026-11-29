@@ -24,6 +24,39 @@ public static partial class TouchObjectiveText
     };
 
     /// <summary>A missing name (or parameter) leaves the number (or the hole) as it is.</summary>
+    /// <summary>
+    /// The names an objective holds, for search: its text, then each monster
+    /// or item its parameters name (by <see cref="KindOf"/>); NPCs have no name
+    /// in the cached data.
+    /// </summary>
+    public static IEnumerable<string> Names(
+        TouchObjective objective, IReadOnlyDictionary<int, string> monsters, IReadOnlyDictionary<int, string> items)
+    {
+        ArgumentNullException.ThrowIfNull(objective);
+        ArgumentNullException.ThrowIfNull(monsters);
+        ArgumentNullException.ThrowIfNull(items);
+
+        if (objective.Text is { Length: > 0 } text)
+        {
+            yield return text;
+        }
+
+        for (var i = 0; i < objective.Parameters.Length; i++)
+        {
+            var named = KindOf(objective.TypeId, i + 1) switch
+            {
+                TouchHole.Monster => monsters.GetValueOrDefault(objective.Parameters[i]),
+                TouchHole.Item => items.GetValueOrDefault(objective.Parameters[i]),
+                _ => null,
+            };
+
+            if (named is { Length: > 0 })
+            {
+                yield return named;
+            }
+        }
+    }
+
     public static string Fill(
         string template, int typeId, IReadOnlyList<int> parameters, Func<TouchHole, int, string?> name) =>
         Holes().Replace(template, match =>

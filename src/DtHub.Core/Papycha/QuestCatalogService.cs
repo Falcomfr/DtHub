@@ -320,6 +320,12 @@ public sealed class QuestCatalogService : IDisposable
     /// </summary>
     private QuestCatalogDocument Guided(QuestCatalogDocument document)
     {
+        // An empty catalogue stays empty: the window then says the site is down, not "5 quests".
+        if (document.Quests.Count == 0)
+        {
+            return document;
+        }
+
         if (_guided is { } last && ReferenceEquals(last.Item1, document))
         {
             return last.Item2;

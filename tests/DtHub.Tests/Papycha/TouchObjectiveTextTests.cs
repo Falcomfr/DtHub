@@ -36,4 +36,17 @@ public class TouchObjectiveTextTests
     [Fact]
     public void Un_nom_manquant_laisse_le_numero() =>
         Assert.Equal("Talk to 5", TouchObjectiveText.Fill("Talk to #1", 1, [5], Name));
+
+    [Fact]
+    public void Les_noms_d_un_objectif_suivent_ses_trous()
+    {
+        Dictionary<int, string> monstres = new() { [2960] = "Jorbak", [7] = "Faux monstre" };
+        Dictionary<int, string> objets = new() { [55] = "Clef du Donjon Kanniboul" };
+
+        Assert.Equal(["Jorbak"], TouchObjectiveText.Names(new TouchObjective(45, [2960], 55), monstres, objets));
+        Assert.Equal(["Jorbak"], TouchObjectiveText.Names(new TouchObjective(6, [2960, 1], 55), monstres, objets));
+        Assert.Empty(TouchObjectiveText.Names(new TouchObjective(7, [7], 55), monstres, objets));
+        Assert.Equal(["Clef du Donjon Kanniboul"], TouchObjectiveText.Names(new TouchObjective(3, [99, 55, 1], 55), monstres, objets));
+        Assert.Equal(["Donjon Kanniboul"], TouchObjectiveText.Names(new TouchObjective(4, [55586], 55, "Donjon Kanniboul"), monstres, objets));
+    }
 }

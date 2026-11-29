@@ -516,6 +516,7 @@ public sealed class QuestTree
         LairSection => Strings.Get("Lairs"),
         DungeonPathSection => Strings.Get("Dungeons") + Separator + Strings.Get("Paths"),
         QuestPathSection => Strings.Get("QuestAreaCrumb") + Separator + Strings.Get("Paths"),
+        GuideSection => Strings.Get("Guides"),
         _ => (_catalog.Catalog.Sections.FirstOrDefault(s => s.Id == section) is { } found
                  ? QuestSectionTitle.Of(found)
                  : string.Empty)

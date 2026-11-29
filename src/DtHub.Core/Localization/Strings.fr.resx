@@ -3632,4 +3632,7 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   <data name="GuideHeadingEvents" xml:space="preserve">
     <value>Événements et lieux</value>
   </data>
+  <data name="HintReason" xml:space="preserve">
+    <value>{0} : {1}</value>
+  </data>
 </root>
