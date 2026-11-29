@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOFUS Touch multicompte sur PC, sans émulateur</title>
+<meta name="description" content="Jouer à DOFUS Touch en multicompte sur PC : plusieurs comptes côte à côte, en onglets ou en grille, depuis vos propres téléphones. Combien de comptes, comment les ranger, et ce qu'Ankama autorise.">
+<link rel="icon" href="app.png">
+<link rel="stylesheet" href="style.css">
+
+<link rel="canonical" href="https://dthub.app/dofus-touch-multicompte-pc.fr.html">
+<link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-multi-account-pc.html">
+<link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-multicompte-pc.fr.html">
+<link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-multicuenta-pc.es.html">
+<link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-multi-account-pc.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DT Hub">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://dthub.app/dofus-touch-multicompte-pc.fr.html">
+<meta property="og:title" content="DOFUS Touch multicompte sur PC, sans émulateur">
+<meta property="og:description" content="Jouer à DOFUS Touch en multicompte sur PC : plusieurs comptes côte à côte, en onglets ou en grille, depuis vos propres téléphones. Combien de comptes, comment les ranger, et ce qu'Ankama autorise.">
+<meta property="og:image" content="https://dthub.app/screenshots/cadre-a-onglets.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "DOFUS Touch multicompte sur PC, sans émulateur",
+  "description": "Jouer à DOFUS Touch en multicompte sur PC : plusieurs comptes côte à côte, en onglets ou en grille, depuis vos propres téléphones. Combien de comptes, comment les ranger, et ce qu'Ankama autorise.",
+  "inLanguage": "fr",
+  "url": "https://dthub.app/dofus-touch-multicompte-pc.fr.html",
+  "image": "https://dthub.app/screenshots/cadre-a-onglets.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Falcom",
+    "url": "https://github.com/Falcomfr"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "DT Hub",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11, macOS 14, Linux",
+    "url": "https://dthub.app/index.fr.html",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Combien de comptes DOFUS Touch peut-on ouvrir sur PC ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un par profil Android, sur chacun des téléphones que vous branchez. Un téléphone en porte souvent deux, le profil principal et un profil cloné, et DTCloner permet d'en ajouter. Un iPhone ou un iPad n'en porte qu'un."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on jouer deux comptes avec un seul téléphone ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui : un compte dans le profil principal, l'autre dans un profil cloné. DT Hub ouvre les deux en même temps, chacun dans sa fenêtre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le multicompte marche-t-il sur Mac et Linux ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, avec des téléphones Android. La version Linux est plus simple : ni raccourcis globaux, ni onglets."
+      }
+    }
+  ]
+}
+</script>
+<script src="systeme.js"></script>
+</head>
+<body>
+
+<!-- Icons, drawn here rather than fetched: the project promises to send
+     nothing without being asked, and a page that pulls an icon font from a
+     stranger's server breaks that promise for decoration.
+
+     Four of them are the application's own glyphs, copied path for path:
+     stacked windows, the Almanax calendar, the sliders of an account's
+     settings. The rest are drawn in the same hand, one stroke, round ends,
+     on the same fifteen unit grid. -->
+<svg class="jeu-icones" aria-hidden="true" focusable="false"><defs>
+  <g id="i-soleil"><circle cx="7.5" cy="7.5" r="2.7"/><path d="M7.5 1.4V3M7.5 12v1.6M1.4 7.5H3M12 7.5h1.6M3.2 3.2l1.2 1.2M10.6 10.6l1.2 1.2M11.8 3.2l-1.2 1.2M4.4 10.6l-1.2 1.2"/></g>
+  <g id="i-fenetres"><path d="M1.8 2.2h8.4v6.2H1.8ZM4.8 6.6h8.4v6.2H4.8Z"/></g>
+  <g id="i-panneau"><path d="M1.8 5h11.4M1.8 10h11.4"/><circle cx="5" cy="5" r="1.6"/><circle cx="10" cy="10" r="1.6"/></g>
+  <g id="i-guides"><path d="M7.5 4.3C6 3.1 4 2.8 2 3.1v8.6c2-.3 4 0 5.5 1.2 1.5-1.2 3.5-1.5 5.5-1.2V3.1c-2-.3-4 0-5.5 1.2ZM7.5 4.3v8.6"/></g>
+  <g id="i-almanax"><path d="M3 4.5h10v9H3ZM3 7.5h10M6 3v3M10 3v3"/></g>
+  <g id="i-outils"><path d="M9.6 2.1a3.1 3.1 0 0 0-3.3 4.2L2.2 10.4a1.2 1.2 0 0 0 1.7 1.7L8 8a3.1 3.1 0 0 0 4.2-3.3l-1.9 1.9-1.7-.5-.5-1.7Z"/></g>
+  <g id="i-regles"><path d="M7.5 1.8 12.6 3.7v4.1c0 2.9-2.2 4.7-5.1 5.5-2.9-.8-5.1-2.6-5.1-5.5V3.7Z"/><path d="m5.5 7.6 1.6 1.6 3-3.2"/></g>
+  <g id="i-reste"><path d="M7.5 1.9 13 4.7v5.6L7.5 13.1 2 10.3V4.7ZM2 4.7l5.5 2.8L13 4.7M7.5 7.5v5.6"/></g>
+  <g id="i-telecharger"><path d="M7.5 2.2v7.6M4.4 6.9l3.1 3.1 3.1-3.1M2.6 12.8h9.8"/></g>
+  <g id="i-merci"><path d="M7.5 12.8C4 10.4 1.9 8.4 1.9 6.2A2.9 2.9 0 0 1 7.5 4.8 2.9 2.9 0 0 1 13.1 6.2c0 2.2-2.1 4.2-5.6 6.6Z"/></g>
+  <g id="i-gratuit"><path d="M2.3 7.9V2.6h5.3l5.2 5.3-4.9 4.9Z"/><circle cx="4.9" cy="5.1" r=".8"/></g>
+  <g id="i-vous"><path d="M2.2 3.4h10.6v6.8H7.2l-3 2.6v-2.6H2.2Z"/></g>
+  <g id="i-info"><circle cx="7.5" cy="7.5" r="5.7"/><path d="M7.5 6.8v3.6M7.5 4.6v.1"/></g>
+  <g id="i-github"><path d="M7.5 1.2a6.3 6.3 0 0 0-2 12.3c.31.06.43-.14.43-.3v-1.08c-1.75.38-2.12-.84-2.12-.84-.29-.73-.7-.92-.7-.92-.57-.39.04-.38.04-.38.63.04.97.65.97.65.56.97 1.48.69 1.84.53.06-.41.22-.69.4-.85-1.4-.16-2.87-.7-2.87-3.11 0-.69.25-1.25.65-1.69-.07-.16-.28-.81.06-1.68 0 0 .53-.17 1.74.64a6 6 0 0 1 3.16 0c1.2-.81 1.73-.64 1.73-.64.35.87.13 1.52.07 1.68.4.44.65 1 .65 1.69 0 2.42-1.48 2.95-2.88 3.1.23.2.43.58.43 1.17v1.73c0 .17.11.37.43.3A6.3 6.3 0 0 0 7.5 1.2Z" fill="currentColor" stroke="none"/></g>
+  <!-- Discord's own mark, not drawn in our hand: alone it is the only thing
+       that says where the link leads. Scaled from its 24 unit box. -->
+  <g id="i-discord"><path transform="translate(0 1.5) scale(.625)" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" fill="currentColor" stroke="none"/></g>
+</defs></svg>
+
+<div class="barre">
+  <div class="barre-dedans">
+    <a class="marque" href="index.fr.html"><img src="app.png" alt="" width="30" height="30">DT Hub</a>
+    <nav>
+      <a href="index.fr.html">Présentation</a>
+      <a href="install.fr.html">Installation</a>
+      <a href="dofus-touch-multi-account-pc.html">English</a>
+      <a href="dofus-touch-multicuenta-pc.es.html">Español</a>
+      <a class="bouton petit" href="https://github.com/Falcomfr/DtHub/releases/latest/download/DtHub.exe" data-mac-href="install.fr.html#mac" data-linux-href="install.fr.html#linux"><svg class="ic"><use href="#i-telecharger"/></svg>Télécharger</a>
+    </nav>
+  </div>
+</div>
+
+<div class="page" id="top">
+
+<header class="hero guide">
+  <h1>DOFUS Touch en multicompte sur PC</h1>
+  <p class="accroche">Pour jouer plusieurs comptes de DOFUS Touch sur PC, sans émulateur, chaque compte tourne sur un téléphone ou dans un profil Android, et DT Hub les affiche tous sur l'ordinateur, chacun dans sa fenêtre. Vous passez de l'un à l'autre au clavier, et chaque action reste faite à la main.</p>
+</header>
+
+<section>
+  <h2><svg class="ic"><use href="#i-reste"/></svg><span>Combien de comptes, et où</span></h2>
+  <p>Avec DT Hub, un compte correspond à un profil Android. Un téléphone en porte souvent deux : le profil principal et un profil cloné, comme les Applications doubles chez Xiaomi, le Clonage d'applications chez OnePlus et vivo, ou un profil de travail créé avec Island chez Samsung. Chaque profil a sa copie du jeu, et donc son compte.</p>
+  <ul class="liste">
+    <li><b>Depuis DT Hub</b> : le bouton <b>+</b> sur la ligne du téléphone, puis « Cloner le jeu ». Il crée un nouveau profil Android, avec sa propre copie du jeu. Le jeu y redemande ses ressources et la connexion.</li>
+    <li><b>Depuis le téléphone</b> : la fonction de clonage de sa marque, détaillée sur les pages <a href="dofus-touch-pc-xiaomi.fr.html">Xiaomi</a>, <a href="dofus-touch-pc-samsung.fr.html">Samsung</a>, <a href="dofus-touch-pc-oneplus.fr.html">OnePlus</a>, <a href="dofus-touch-pc-honor.fr.html">Honor</a>, <a href="dofus-touch-pc-vivo.fr.html">vivo</a> et <a href="dofus-touch-pc-pixel-motorola.fr.html">Pixel ou Motorola</a>.</li>
+    <li><b>Plus de comptes sur un même téléphone</b> : <a href="https://lomitall.fr/">DTCloner</a>, l'appli gratuite de Lomitall, installe une copie du jeu par compte, à afficher avec le bouton « + ». Elle vient hors Play Store et refait le jeu sous un autre nom : à vous de choisir.</li>
+    <li><b>Plusieurs téléphones</b> : branchez-les en USB ou en Wi-Fi, et chaque compte de chacun s'ouvre dans sa fenêtre.</li>
+  </ul>
+  <p>DT Hub trouve chaque profil tout seul, quel que soit son numéro. Un iPhone ou un iPad, sur Windows, n'en porte qu'un : iOS ne permet pas de dupliquer une appli.</p>
+</section>
+
+<section>
+  <h2><svg class="ic"><use href="#i-fenetres"/></svg><span>Ranger les fenêtres</span></h2>
+  <ul class="liste">
+    <li>Toutes à la même taille, au même endroit, superposées : <code>Ctrl+Tab</code> passe de l'une à l'autre</li>
+    <li>Toutes dans un cadre à onglets, une couleur par compte, à réordonner en les faisant glisser</li>
+    <li>Côte à côte avec <code>Ctrl+T</code>, ou une grille de trois ou quatre avec <code>Ctrl+G</code></li>
+    <li><code>F1</code> à <code>F8</code> amènent au premier plan le compte de cette ligne de la liste</li>
+    <li>Quatre tailles au clavier, <code>Ctrl+1</code> à <code>Ctrl+4</code>, et le plein écran avec <code>Ctrl+5</code></li>
+    <li>Une fenêtre peut être verrouillée à sa place</li>
+  </ul>
+  <p>Les raccourcis ne jouent que quand une fenêtre de DT Hub a le focus : <code>Ctrl+Tab</code> marche normalement dans votre navigateur. Tous se changent dans le panneau.</p>
+  <figure class="large"><a href="screenshots/cote-a-cote.jpg"><img src="screenshots/cote-a-cote.jpg" alt="Deux comptes DOFUS Touch côte à côte, chacun dans sa fenêtre" loading="lazy"></a></figure>
+</section>
+
+<section>
+  <h2><svg class="ic"><use href="#i-panneau"/></svg><span>Garder un œil sur chaque compte</span></h2>
+  <p>Le panneau, affiché ou masqué avec <code>Ctrl+P</code>, liste vos téléphones et leurs comptes, chacun avec sa couleur et sa touche. Il dit ce que fait chaque compte et depuis combien de temps, ouvre ou ferme un compte d'un clic, et prévient quand la batterie, la chaleur ou le Wi-Fi posent problème. Quand le jeu rame, il dit si c'est le téléphone, son Wi-Fi ou le PC.</p>
+  <p>Les teams regroupent des comptes, leurs places et leurs réglages, pour tout ouvrir d'un geste, l'une d'elles au démarrage si vous le voulez. La qualité se règle par compte, jusqu'à 120 images par seconde, et l'image est décodée par la carte graphique : chaque fenêtre coûte peu de processeur.</p>
+</section>
+
+<section>
+  <h2><svg class="ic"><use href="#i-regles"/></svg><span>Ce qu'Ankama autorise</span></h2>
+  <p>Le multicompte est permis sur DOFUS Touch, dans des limites : jamais plus de deux comptes dans certains combats, comme le Kolizéum, et chaque action faite à la main, sans automatisation. Les règles exactes sont <a href="https://support.ankama.com/hc/fr/articles/360019616574">sur le support d'Ankama</a>. Les émulateurs, eux, sont interdits, <a href="dofus-touch-emulateur-ban.fr.html">même pour un seul compte</a>.</p>
+  <p>DT Hub respecte ce cadre par construction : aucun robot, aucune macro, aucun rejeu d'entrées, et aucun moyen de répéter une action sur plusieurs comptes. Un geste, c'est une action, sur un compte. Nous ne parlons pas au nom d'Ankama : en cas de doute, c'est son support qui fait foi.</p>
+</section>
+
+<section id="faq">
+  <h2><svg class="ic"><use href="#i-info"/></svg><span>Questions fréquentes</span></h2>
+  <h3>Combien de comptes DOFUS Touch peut-on ouvrir sur PC ?</h3>
+  <p>Un par profil Android, sur chacun des téléphones que vous branchez. Un téléphone en porte souvent deux, le profil principal et un profil cloné, et DTCloner permet d'en ajouter. Un iPhone ou un iPad n'en porte qu'un.</p>
+  <h3>Peut-on jouer deux comptes avec un seul téléphone ?</h3>
+  <p>Oui : un compte dans le profil principal, l'autre dans un profil cloné. DT Hub ouvre les deux en même temps, chacun dans sa fenêtre.</p>
+  <h3>Le multicompte marche-t-il sur Mac et Linux ?</h3>
+  <p>Oui, avec des téléphones Android. La version Linux est plus simple : ni raccourcis globaux, ni onglets.</p>
+</section>
+
+<section>
+  <h2><svg class="ic"><use href="#i-soleil"/></svg><span>Commencer</span></h2>
+  <p><a href="install.fr.html#deuxieme-compte">Ajouter un deuxième compte, pas à pas</a> · <a href="dofus-touch-pc-sans-emulateur.fr.html">jouer sur PC sans émulateur</a></p>
+  <div class="telecharger">
+    <a class="bouton" href="https://github.com/Falcomfr/DtHub/releases/latest/download/DtHub.exe" data-mac-href="install.fr.html#mac" data-mac-texte="Installer sur Mac" data-linux-href="install.fr.html#linux" data-linux-texte="Installer sur Linux"><svg class="ic"><use href="#i-telecharger"/></svg>Télécharger DtHub.exe</a>
+  </div>
+</section>
+
+<footer>
+  <div class="liens">
+    <span>Guides :</span>
+    <a href="mirroring-dofus-touch.fr.html">Mirroring</a>
+    <a href="dofus-touch-pc-sans-emulateur.fr.html">Sans émulateur</a>
+    <a href="dofus-touch-emulateur-ban.fr.html">Émulateur et ban</a>
+    <a href="alternative-bluestacks-dofus-touch.fr.html">Alternative à BlueStacks</a>
+    <a href="dofus-touch-multicompte-pc.fr.html">Multicompte sur PC</a>
+  </div>
+  <div class="liens">
+    <a href="https://github.com/Falcomfr/DtHub">Code source</a>
+    <a href="https://github.com/Falcomfr/DtHub/releases">Versions</a>
+    <a href="https://github.com/Falcomfr/DtHub/blob/main/CHANGELOG.md">Changements</a>
+    <a href="https://github.com/Falcomfr/DtHub/issues">Signaler un défaut</a>
+  </div>
+  <p>
+    Publié sous <a href="https://github.com/Falcomfr/DtHub/blob/main/LICENSE">licence MIT</a>.
+    Les titres de quêtes du fichier <code>quest-successes.json</code> restent la
+    propriété de papycha.fr.
+  </p>
+  <p>
+    DT Hub s'écrit aussi DTHub.
+    <strong>Sans lien avec Ankama.</strong> DOFUS et DOFUS Touch sont des
+    marques d'Ankama. Ce projet n'est ni affilié, ni approuvé, ni soutenu par
+    Ankama.
+  </p>
+</footer>
+
+</div>
+</body>
+</html>

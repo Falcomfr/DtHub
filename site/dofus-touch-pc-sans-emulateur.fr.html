@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOFUS Touch sur PC sans émulateur : le guide</title>
+<meta name="description" content="Jouer à DOFUS Touch sur PC sans émulateur, à la souris et au clavier : le jeu reste sur votre téléphone Android, DT Hub affiche son écran sur Windows, Mac ou Linux. Ce qu'il faut et les étapes.">
+<link rel="icon" href="app.png">
+<link rel="stylesheet" href="style.css">
+
+<link rel="canonical" href="https://dthub.app/dofus-touch-pc-sans-emulateur.fr.html">
+<link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-without-emulator.html">
+<link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-sans-emulateur.fr.html">
+<link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-sin-emulador.es.html">
+<link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-without-emulator.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DT Hub">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://dthub.app/dofus-touch-pc-sans-emulateur.fr.html">
+<meta property="og:title" content="DOFUS Touch sur PC sans émulateur : le guide">
+<meta property="og:description" content="Jouer à DOFUS Touch sur PC sans émulateur, à la souris et au clavier : le jeu reste sur votre téléphone Android, DT Hub affiche son écran sur Windows, Mac ou Linux. Ce qu'il faut et les étapes.">
+<meta property="og:image" content="https://dthub.app/screenshots/cadre-a-onglets.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "DOFUS Touch sur PC sans émulateur : le guide",
+  "description": "Jouer à DOFUS Touch sur PC sans émulateur, à la souris et au clavier : le jeu reste sur votre téléphone Android, DT Hub affiche son écran sur Windows, Mac ou Linux. Ce qu'il faut et les étapes.",
+  "inLanguage": "fr",
+  "url": "https://dthub.app/dofus-touch-pc-sans-emulateur.fr.html",
+  "image": "https://dthub.app/screenshots/cadre-a-onglets.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Falcom",
+    "url": "https://github.com/Falcomfr"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "DT Hub",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11, macOS 14, Linux",
+    "url": "https://dthub.app/index.fr.html",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Le jeu tourne-t-il plus lentement qu'au doigt ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le jeu tourne sur le téléphone, avec sa puissance à lui, et l'image est décodée par la carte graphique du PC : chaque fenêtre coûte peu de processeur. La qualité se règle par compte, jusqu'à 120 images par seconde."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mon téléphone n'apparaît pas, que faire ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Déverrouillez-le : la demande d'autorisation ne s'affiche que sur un écran déverrouillé. Essayez un autre câble, beaucoup ne font que charger, ou choisissez « Transfert de fichiers » dans la notification USB du téléphone. Sur Windows, l'onglet Appareils de DT Hub dit quoi faire."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il garder le téléphone allumé ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, le jeu tourne dessus. Réglez sa batterie pour que le jeu ne soit pas mis en veille, sinon sa fenêtre se fige : chaque page de marque donne le bon réglage."
+      }
+    }
+  ]
+}
+</script>
+<script src="systeme.js"></script>
+</head>
+<body>
+
+<!-- Icons, drawn here rather than fetched: the project promises to send
+     nothing without being asked, and a page that pulls an icon font from a
+     stranger's server breaks that promise for decoration.
+
+     Four of them are the application's own glyphs, copied path for path:
+     stacked windows, the Almanax calendar, the sliders of an account's
+     settings. The rest are drawn in the same hand, one stroke, round ends,
+     on the same fifteen unit grid. -->
+<svg class="jeu-icones" aria-hidden="true" focusable="false"><defs>
+  <g id="i-soleil"><circle cx="7.5" cy="7.5" r="2.7"/><path d="M7.5 1.4V3M7.5 12v1.6M1.4 7.5H3M12 7.5h1.6M3.2 3.2l1.2 1.2M10.6 10.6l1.2 1.2M11.8 3.2l-1.2 1.2M4.4 10.6l-1.2 1.2"/></g>
+  <g id="i-fenetres"><path d="M1.8 2.2h8.4v6.2H1.8ZM4.8 6.6h8.4v6.2H4.8Z"/></g>
+  <g id="i-panneau"><path d="M1.8 5h11.4M1.8 10h11.4"/><circle cx="5" cy="5" r="1.6"/><circle cx="10" cy="10" r="1.6"/></g>
+  <g id="i-guides"><path d="M7.5 4.3C6 3.1 4 2.8 2 3.1v8.6c2-.3 4 0 5.5 1.2 1.5-1.2 3.5-1.5 5.5-1.2V3.1c-2-.3-4 0-5.5 1.2ZM7.5 4.3v8.6"/></g>
+  <g id="i-almanax"><path d="M3 4.5h10v9H3ZM3 7.5h10M6 3v3M10 3v3"/></g>
+  <g id="i-outils"><path d="M9.6 2.1a3.1 3.1 0 0 0-3.3 4.2L2.2 10.4a1.2 1.2 0 0 0 1.7 1.7L8 8a3.1 3.1 0 0 0 4.2-3.3l-1.9 1.9-1.7-.5-.5-1.7Z"/></g>
+  <g id="i-regles"><path d="M7.5 1.8 12.6 3.7v4.1c0 2.9-2.2 4.7-5.1 5.5-2.9-.8-5.1-2.6-5.1-5.5V3.7Z"/><path d="m5.5 7.6 1.6 1.6 3-3.2"/></g>
+  <g id="i-reste"><path d="M7.5 1.9 13 4.7v5.6L7.5 13.1 2 10.3V4.7ZM2 4.7l5.5 2.8L13 4.7M7.5 7.5v5.6"/></g>
+  <g id="i-telecharger"><path d="M7.5 2.2v7.6M4.4 6.9l3.1 3.1 3.1-3.1M2.6 12.8h9.8"/></g>
+  <g id="i-merci"><path d="M7.5 12.8C4 10.4 1.9 8.4 1.9 6.2A2.9 2.9 0 0 1 7.5 4.8 2.9 2.9 0 0 1 13.1 6.2c0 2.2-2.1 4.2-5.6 6.6Z"/></g>
+  <g id="i-gratuit"><path d="M2.3 7.9V2.6h5.3l5.2 5.3-4.9 4.9Z"/><circle cx="4.9" cy="5.1" r=".8"/></g>
+  <g id="i-vous"><path d="M2.2 3.4h10.6v6.8H7.2l-3 2.6v-2.6H2.2Z"/></g>
+  <g id="i-info"><circle cx="7.5" cy="7.5" r="5.7"/><path d="M7.5 6.8v3.6M7.5 4.6v.1"/></g>
+  <g id="i-github"><path d="M7.5 1.2a6.3 6.3 0 0 0-2 12.3c.31.06.43-.14.43-.3v-1.08c-1.75.38-2.12-.84-2.12-.84-.29-.73-.7-.92-.7-.92-.57-.39.04-.38.04-.38.63.04.97.65.97.65.56.97 1.48.69 1.84.53.06-.41.22-.69.4-.85-1.4-.16-2.87-.7-2.87-3.11 0-.69.25-1.25.65-1.69-.07-.16-.28-.81.06-1.68 0 0 .53-.17 1.74.64a6 6 0 0 1 3.16 0c1.2-.81 1.73-.64 1.73-.64.35.87.13 1.52.07 1.68.4.44.65 1 .65 1.69 0 2.42-1.48 2.95-2.88 3.1.23.2.43.58.43 1.17v1.73c0 .17.11.37.43.3A6.3 6.3 0 0 0 7.5 1.2Z" fill="currentColor" stroke="none"/></g>
+  <!-- Discord's own mark, not drawn in our hand: alone it is the only thing
+       that says where the link leads. Scaled from its 24 unit box. -->
+  <g id="i-discord"><path transform="translate(0 1.5) scale(.625)" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" fill="currentColor" stroke="none"/></g>
+</defs></svg>
+
+<div class="barre">
+  <div class="barre-dedans">
+    <a class="marque" href="index.fr.html"><img src="app.png" alt="" width="30" height="30">DT Hub</a>
+    <nav>
+      <a href="index.fr.html">Présentation</a>
+      <a href="install.fr.html">Installation</a>
+      <a href="dofus-touch-pc-without-emulator.html">English</a>
+      <a href="dofus-touch-pc-sin-emulador.es.html">Español</a>
+      <a class="bouton petit" href="https://github.com/Falcomfr/DtHub/releases/latest/download/DtHub.exe" data-mac-href="install.fr.html#mac" data-linux-href="install.fr.html#linux"><svg class="ic"><use href="#i-telecharger"/></svg>Télécharger</a>
+    </nav>
+  </div>
+</div>
+
+<div class="page" id="top">
+
+<header class="hero guide">
+  <h1>Jouer à DOFUS Touch sur PC sans émulateur</h1>
+  <p class="accroche">Oui, on peut jouer à DOFUS Touch sur PC sans émulateur : le jeu reste sur votre téléphone ou votre tablette Android, et un logiciel de mirroring comme DT Hub affiche son écran sur l'ordinateur et lui renvoie la souris et le clavier. Voici ce qu'il faut, et comment faire, en une dizaine de minutes.</p>
+</header>
+
+<section>
+  <h2><svg class="ic"><use href="#i-info"/></svg><span>Pourquoi se passer d'un émulateur</span></h2>
+  <p>Un émulateur comme BlueStacks fait tourner Android, et le jeu avec, sur le PC. Ankama range les émulateurs et les clients modifiés parmi les pratiques interdites sur DOFUS Touch, <a href="https://support.ankama.com/hc/fr/articles/26840828168209">sur son support</a> : un compte pris à en utiliser un s'expose à une sanction. <a href="dofus-touch-emulateur-ban.fr.html">Ce qu'on risque avec un émulateur</a>.</p>
+  <p>Sans émulateur, deux voies restent : brancher le téléphone sur un écran avec un adaptateur USB-C vers HDMI, si votre modèle sort la vidéo par sa prise, ou recopier son écran dans une fenêtre du PC, ce qu'on appelle le <a href="mirroring-dofus-touch.fr.html">mirroring</a>. C'est la voie de DT Hub : le jeu reste l'application officielle, sur votre téléphone.</p>
+</section>
+
+<section>
+  <h2><svg class="ic"><use href="#i-regles"/></svg><span>Ce qu'il faut</span></h2>
+  <ul class="liste">
+    <li>Un PC sous Windows 10 ou 11 (64 bits), un Mac à puce Apple sous macOS 14 ou plus récent, ou un PC sous Linux 64 bits</li>
+    <li>Un téléphone ou une tablette Android 11 ou plus, avec DOFUS Touch installé</li>
+    <li>Un câble USB qui transmet les données, ou le PC et le téléphone sur le même Wi-Fi</li>
+    <li>Une connexion au premier lancement, pour 19 Mo d'outils (ADB et scrcpy)</li>
+  </ul>
+  <p>Pas de root, pas de compte à créer, rien à payer. Un iPhone ou un iPad sous iOS 27 ou plus fonctionne aussi, sur Windows et en USB : <a href="dofus-touch-iphone.fr.html">la marche à suivre avec un iPhone</a>.</p>
+</section>
+
+<section>
+  <h2><svg class="ic"><use href="#i-telecharger"/></svg><span>Les étapes</span></h2>
+  <h3>1. Installer DT Hub</h3>
+  <p>Sur Windows, téléchargez <code>DtHub.exe</code> et lancez-le : il n'y a rien à installer. Au premier lancement, Windows met en garde, car l'application est récente et pas encore signée : « Informations complémentaires », puis « Exécuter quand même ». Sur Mac et sur Linux, une ligne à coller dans un terminal suffit, <a href="install.fr.html#mac">détaillée ici</a>.</p>
+  <h3>2. Préparer le téléphone</h3>
+  <p>Dans les paramètres, appuyez sept fois sur « Numéro de build » pour débloquer les options pour les développeurs, puis activez « Débogage USB ». Pour jouer sans câble, activez aussi « Débogage sans fil ». Le libellé et le chemin changent selon la marque : <a href="dofus-touch-pc-xiaomi.fr.html">Xiaomi</a>, <a href="dofus-touch-pc-samsung.fr.html">Samsung</a>, <a href="dofus-touch-pc-oneplus.fr.html">OnePlus</a>, <a href="dofus-touch-pc-honor.fr.html">Honor</a>, <a href="dofus-touch-pc-vivo.fr.html">vivo</a>, <a href="dofus-touch-pc-pixel-motorola.fr.html">Pixel et Motorola</a>.</p>
+  <h3>3. Brancher le téléphone</h3>
+  <p>Par câble : branchez-le, puis acceptez la demande sur le téléphone en cochant « Toujours autoriser ». Il apparaît tout seul dans DT Hub. Sans fil : dans « Débogage sans fil », choisissez « Associer l'appareil avec un code d'association », puis tapez dans DT Hub le code à six chiffres affiché. Ensuite, DT Hub se reconnecte tout seul à chaque lancement.</p>
+  <h3>4. Jouer</h3>
+  <p>Au premier lancement, DT Hub demande quels comptes ouvrir. Chacun s'ouvre dans sa fenêtre, à la taille que le jeu exige, et répond à la souris et au clavier. L'écran du téléphone peut rester éteint pendant ce temps : il chauffe moins et la batterie dure.</p>
+</section>
+
+<section>
+  <h2><svg class="ic"><use href="#i-fenetres"/></svg><span>Et pour plusieurs comptes</span></h2>
+  <p>Chaque compte vit dans son propre profil Android, avec sa copie du jeu. Le bouton <b>+</b> de DT Hub, puis « Cloner le jeu », crée ce profil pour vous, et chaque marque a aussi sa fonction de clonage. Branchez plusieurs téléphones, et tous leurs comptes s'ouvrent : en onglets, côte à côte avec <code>Ctrl+T</code> ou en grille de quatre avec <code>Ctrl+G</code>. <a href="dofus-touch-multicompte-pc.fr.html">Le multicompte sur PC, en détail</a>.</p>
+</section>
+
+<section id="faq">
+  <h2><svg class="ic"><use href="#i-info"/></svg><span>Questions fréquentes</span></h2>
+  <h3>Le jeu tourne-t-il plus lentement qu'au doigt ?</h3>
+  <p>Le jeu tourne sur le téléphone, avec sa puissance à lui, et l'image est décodée par la carte graphique du PC : chaque fenêtre coûte peu de processeur. La qualité se règle par compte, jusqu'à 120 images par seconde.</p>
+  <h3>Mon téléphone n'apparaît pas, que faire ?</h3>
+  <p>Déverrouillez-le : la demande d'autorisation ne s'affiche que sur un écran déverrouillé. Essayez un autre câble, beaucoup ne font que charger, ou choisissez « Transfert de fichiers » dans la notification USB du téléphone. Sur Windows, l'onglet Appareils de DT Hub dit quoi faire.</p>
+  <h3>Faut-il garder le téléphone allumé ?</h3>
+  <p>Oui, le jeu tourne dessus. Réglez sa batterie pour que le jeu ne soit pas mis en veille, sinon sa fenêtre se fige : chaque page de marque donne le bon réglage.</p>
+</section>
+
+<section>
+  <h2><svg class="ic"><use href="#i-soleil"/></svg><span>Commencer</span></h2>
+  <p><a href="install.fr.html">Le guide d'installation complet</a> · <a href="dofus-touch-pc.fr.html">toutes les façons de jouer sur PC, comparées</a> · <a href="dofus-touch-mac.fr.html">sur Mac</a></p>
+  <div class="telecharger">
+    <a class="bouton" href="https://github.com/Falcomfr/DtHub/releases/latest/download/DtHub.exe" data-mac-href="install.fr.html#mac" data-mac-texte="Installer sur Mac" data-linux-href="install.fr.html#linux" data-linux-texte="Installer sur Linux"><svg class="ic"><use href="#i-telecharger"/></svg>Télécharger DtHub.exe</a>
+  </div>
+</section>
+
+<footer>
+  <div class="liens">
+    <span>Guides :</span>
+    <a href="mirroring-dofus-touch.fr.html">Mirroring</a>
+    <a href="dofus-touch-pc-sans-emulateur.fr.html">Sans émulateur</a>
+    <a href="dofus-touch-emulateur-ban.fr.html">Émulateur et ban</a>
+    <a href="alternative-bluestacks-dofus-touch.fr.html">Alternative à BlueStacks</a>
+    <a href="dofus-touch-multicompte-pc.fr.html">Multicompte sur PC</a>
+  </div>
+  <div class="liens">
+    <a href="https://github.com/Falcomfr/DtHub">Code source</a>
+    <a href="https://github.com/Falcomfr/DtHub/releases">Versions</a>
+    <a href="https://github.com/Falcomfr/DtHub/blob/main/CHANGELOG.md">Changements</a>
+    <a href="https://github.com/Falcomfr/DtHub/issues">Signaler un défaut</a>
+  </div>
+  <p>
+    Publié sous <a href="https://github.com/Falcomfr/DtHub/blob/main/LICENSE">licence MIT</a>.
+    Les titres de quêtes du fichier <code>quest-successes.json</code> restent la
+    propriété de papycha.fr.
+  </p>
+  <p>
+    DT Hub s'écrit aussi DTHub.
+    <strong>Sans lien avec Ankama.</strong> DOFUS et DOFUS Touch sont des
+    marques d'Ankama. Ce projet n'est ni affilié, ni approuvé, ni soutenu par
+    Ankama.
+  </p>
+</footer>
+
+</div>
+</body>
+</html>
