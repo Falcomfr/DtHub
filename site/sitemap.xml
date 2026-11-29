@@ -117,4 +117,235 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-iphone.es.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-iphone.html"/>
   </url>
+  <url>
+    <loc>https://dthub.app/mirroring-dofus-touch.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/mirroring-dofus-touch.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/mirroring-dofus-touch.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/mirroring-dofus-touch.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/mirroring-dofus-touch.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/mirroring-dofus-touch.fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/mirroring-dofus-touch.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/mirroring-dofus-touch.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/mirroring-dofus-touch.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/mirroring-dofus-touch.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/mirroring-dofus-touch.es.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/mirroring-dofus-touch.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/mirroring-dofus-touch.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/mirroring-dofus-touch.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/mirroring-dofus-touch.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-without-emulator.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-without-emulator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-sans-emulateur.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-sin-emulador.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-without-emulator.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-sans-emulateur.fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-without-emulator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-sans-emulateur.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-sin-emulador.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-without-emulator.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-sin-emulador.es.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-without-emulator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-sans-emulateur.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-sin-emulador.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-without-emulator.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-emulator-ban.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-emulator-ban.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-emulateur-ban.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-emulador-baneo.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-emulator-ban.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-emulateur-ban.fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-emulator-ban.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-emulateur-ban.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-emulador-baneo.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-emulator-ban.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-emulador-baneo.es.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-emulator-ban.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-emulateur-ban.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-emulador-baneo.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-emulator-ban.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/bluestacks-alternative-dofus-touch.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/bluestacks-alternative-dofus-touch.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/alternative-bluestacks-dofus-touch.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/alternativa-bluestacks-dofus-touch.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/bluestacks-alternative-dofus-touch.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/alternative-bluestacks-dofus-touch.fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/bluestacks-alternative-dofus-touch.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/alternative-bluestacks-dofus-touch.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/alternativa-bluestacks-dofus-touch.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/bluestacks-alternative-dofus-touch.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/alternativa-bluestacks-dofus-touch.es.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/bluestacks-alternative-dofus-touch.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/alternative-bluestacks-dofus-touch.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/alternativa-bluestacks-dofus-touch.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/bluestacks-alternative-dofus-touch.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-multi-account-pc.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-multi-account-pc.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-multicompte-pc.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-multicuenta-pc.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-multi-account-pc.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-multicompte-pc.fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-multi-account-pc.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-multicompte-pc.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-multicuenta-pc.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-multi-account-pc.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-multicuenta-pc.es.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-multi-account-pc.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-multicompte-pc.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-multicuenta-pc.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-multi-account-pc.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-xiaomi.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-xiaomi.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-xiaomi.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-xiaomi.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-xiaomi.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-xiaomi.fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-xiaomi.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-xiaomi.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-xiaomi.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-xiaomi.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-xiaomi.es.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-xiaomi.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-xiaomi.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-xiaomi.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-xiaomi.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-samsung.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-samsung.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-samsung.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-samsung.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-samsung.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-samsung.fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-samsung.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-samsung.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-samsung.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-samsung.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-samsung.es.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-samsung.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-samsung.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-samsung.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-samsung.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-oneplus.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-oneplus.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-oneplus.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-oneplus.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-oneplus.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-oneplus.fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-oneplus.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-oneplus.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-oneplus.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-oneplus.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-oneplus.es.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-oneplus.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-oneplus.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-oneplus.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-oneplus.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-honor.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-honor.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-honor.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-honor.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-honor.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-honor.fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-honor.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-honor.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-honor.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-honor.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-honor.es.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-honor.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-honor.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-honor.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-honor.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-vivo.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-vivo.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-vivo.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-vivo.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-vivo.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-vivo.fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-vivo.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-vivo.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-vivo.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-vivo.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-vivo.es.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-vivo.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-vivo.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-vivo.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-vivo.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-pixel-motorola.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-pixel-motorola.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-pixel-motorola.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-pixel-motorola.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-pixel-motorola.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-pixel-motorola.fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-pixel-motorola.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-pixel-motorola.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-pixel-motorola.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-pixel-motorola.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-pc-pixel-motorola.es.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-pc-pixel-motorola.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-pc-pixel-motorola.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-pixel-motorola.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-pixel-motorola.html"/>
+  </url>
 </urlset>
