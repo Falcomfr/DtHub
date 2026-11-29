@@ -3581,4 +3581,55 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   <data name="IosHdRemoveFailed" xml:space="preserve">
     <value>El controlador USB de la imagen HD no se quitó. Conecta tu iPhone o tu iPad y vuelve a intentarlo marcando y desmarcando la casilla.</value>
   </data>
+  <data name="WordGuide" xml:space="preserve">
+    <value>guía</value>
+  </data>
+  <data name="WordGuides" xml:space="preserve">
+    <value>guías</value>
+  </data>
+  <data name="HintNpc" xml:space="preserve">
+    <value>PNJ</value>
+  </data>
+  <data name="HintObjective" xml:space="preserve">
+    <value>objetivo</value>
+  </data>
+  <data name="HintBoss" xml:space="preserve">
+    <value>jefe</value>
+  </data>
+  <data name="HintKey" xml:space="preserve">
+    <value>llave</value>
+  </data>
+  <data name="HintHeading" xml:space="preserve">
+    <value>sección</value>
+  </data>
+  <data name="GuideHeadingStart" xml:space="preserve">
+    <value>Empezar y progresar</value>
+  </data>
+  <data name="GuideHeadingInterface" xml:space="preserve">
+    <value>Interfaz</value>
+  </data>
+  <data name="GuideHeadingJobs" xml:space="preserve">
+    <value>Oficios</value>
+  </data>
+  <data name="GuideHeadingLegendaryWeapons" xml:space="preserve">
+    <value>Armas legendarias</value>
+  </data>
+  <data name="GuideHeadingIncarnations" xml:space="preserve">
+    <value>Encarnaciones</value>
+  </data>
+  <data name="GuideHeadingDofusItems" xml:space="preserve">
+    <value>Dofus y objetos</value>
+  </data>
+  <data name="GuideHeadingMounts" xml:space="preserve">
+    <value>Monturas, mascotas y compañeros</value>
+  </data>
+  <data name="GuideHeadingAchievements" xml:space="preserve">
+    <value>Logros</value>
+  </data>
+  <data name="GuideHeadingAttitudes" xml:space="preserve">
+    <value>Actitudes</value>
+  </data>
+  <data name="GuideHeadingEvents" xml:space="preserve">
+    <value>Eventos y lugares</value>
+  </data>
 </root>

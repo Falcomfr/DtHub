@@ -25,6 +25,9 @@ public sealed record PathSummary
 
     /// <summary>The branch the path is sorted into.</summary>
     public PathSide Side { get; init; }
+
+    /// <summary>A guide's heading, as a <c>GuideHeading*</c> string key; empty for a path.</summary>
+    public string Heading { get; init; } = string.Empty;
 }
 
 /// <summary>Which side a path is sorted into.</summary>
@@ -37,4 +40,10 @@ public enum PathSide
 
     /// <summary>It leads to a dungeon.</summary>
     Dungeons,
+
+    /// <summary>
+    /// Not a path but a guide page (<see cref="PapychaGuides"/>), opened the
+    /// same way, listed under its own branch.
+    /// </summary>
+    Guides,
 }

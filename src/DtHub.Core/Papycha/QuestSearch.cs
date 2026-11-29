@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using System.Text;
+using DtHub.Core.Localization;
 
 namespace DtHub.Core.Papycha;
 
@@ -184,7 +185,8 @@ public static class QuestSearch
         IReadOnlyList<DungeonSummary> dungeons,
         IReadOnlyList<PathSummary> paths,
         string? query,
-        int limit = 50)
+        int limit = 50,
+        Func<QuestSummary, IReadOnlyList<SearchHint>>? questHints = null)
     {
         ArgumentNullException.ThrowIfNull(quests);
         ArgumentNullException.ThrowIfNull(sections);
@@ -226,23 +228,89 @@ public static class QuestSearch
             }
         }
 
+        Dictionary<string, string> reasons = new(StringComparer.Ordinal);
+
         return new QuestSearchResults(
             zones,
             [.. successes.Values.OrderBy(n => n, StringComparer.CurrentCulture).Take(limit)],
-            Filter(quests, query, limit),
             [
-                .. dungeons
-                    .Where(d => Matches(d.SearchKey, terms))
-                    .OrderBy(d => d.Kind)
-                    .ThenBy(d => d.Level)
-                    .ThenBy(d => d.Title, StringComparer.CurrentCulture)
-                    .Take(limit),
+                .. Found(quests, q => q.SearchKey, q => q.Url, questHints ?? (_ => []), terms, reasons)
+                    .OrderBy(f => f.Rank)
+                    .ThenBy(f => f.Row.Title, StringComparer.CurrentCulture)
+                    .Take(limit)
+                    .Select(f => f.Row),
+            ],
+            [
+                .. Found(dungeons, d => d.SearchKey, d => d.Url, HintsOf, terms, reasons)
+                    .OrderBy(f => f.Rank > 1)
+                    .ThenBy(f => f.Row.Kind)
+                    .ThenBy(f => f.Row.Level)
+                    .ThenBy(f => f.Row.Title, StringComparer.CurrentCulture)
+                    .Take(limit)
+                    .Select(f => f.Row),
             ],
             [
                 .. paths
-                    .Where(p => Matches(p.SearchKey, terms))
+                    .Where(p => p.Side != PathSide.Guides && Matches(p.SearchKey, terms))
                     .OrderBy(p => p.Title, StringComparer.CurrentCulture)
                     .Take(limit),
-            ]);
+            ],
+            [
+                .. Found(paths.Where(p => p.Side == PathSide.Guides), p => p.SearchKey, p => p.Url, HintsOf, terms, reasons)
+                    .OrderBy(f => f.Rank > 1)
+                    .ThenBy(f => f.Row.Title, StringComparer.CurrentCulture)
+                    .Take(limit)
+                    .Select(f => f.Row),
+            ],
+            reasons);
+    }
+
+    private static IReadOnlyList<SearchHint> HintsOf(DungeonSummary dungeon) =>
+    [
+        .. new[] { ("HintBoss", dungeon.Boss), ("HintNpc", dungeon.Person), ("HintKey", dungeon.Key) }
+            .Where(h => h.Item2.Length > 0)
+            .Select(h => new SearchHint(Strings.Get(h.Item1), h.Item2)),
+    ];
+
+    private static IReadOnlyList<SearchHint> HintsOf(PathSummary guide) =>
+        guide.Heading.Length > 0 ? [new SearchHint(Strings.Get("HintHeading"), Strings.Get(guide.Heading))] : [];
+
+    /// <summary>
+    /// The rows every word finds, ranked: 0 when the title starts with the
+    /// first word, 1 when the title holds them all, 2 when it takes a hint.
+    /// A query's words may fall on the title and on hints alike; the reason
+    /// names the hint holding the first word the title lacks.
+    /// </summary>
+    private static IEnumerable<(T Row, int Rank)> Found<T>(
+        IEnumerable<T> rows,
+        Func<T, string> keyOf,
+        Func<T, string> urlOf,
+        Func<T, IReadOnlyList<SearchHint>> hintsOf,
+        IReadOnlyList<string> terms,
+        Dictionary<string, string> reasons)
+    {
+        foreach (var row in rows)
+        {
+            var key = Unligated(keyOf(row));
+
+            if (terms.All(t => key.Contains(t, StringComparison.Ordinal)))
+            {
+                yield return (row, key.StartsWith(terms[0], StringComparison.Ordinal) ? 0 : 1);
+                continue;
+            }
+
+            var hints = hintsOf(row);
+            var missing = terms.Where(t => !key.Contains(t, StringComparison.Ordinal)).ToList();
+
+            if (hints.Count == 0 || !missing.All(t => hints.Any(h => h.Key.Contains(t, StringComparison.Ordinal))))
+            {
+                continue;
+            }
+
+            var hint = hints.First(h => h.Key.Contains(missing[0], StringComparison.Ordinal));
+            reasons[urlOf(row)] = $"{hint.Label} : {hint.Text}";
+
+            yield return (row, 2);
+        }
     }
 }

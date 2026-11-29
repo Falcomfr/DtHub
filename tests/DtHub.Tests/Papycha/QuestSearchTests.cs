@@ -227,4 +227,82 @@ public class QuestSearchTests
         // before "œ" became "oe": they must answer without a rebuild.
         Assert.True(QuestSearch.Matches("cœur brise", QuestSearch.Terms("coeur")));
     }
+
+    private static QuestSummary Quete(int id, string titre) =>
+        new() { Id = id, Title = titre, Url = $"https://papycha.fr/q{id}/", SearchKey = QuestSearch.Normalize(titre) };
+
+    private static readonly QuestSummary Boules = Quete(4281, "T’as les boules");
+
+    private static IReadOnlyList<SearchHint> Indices(QuestSummary quete) => quete.Id == 4281
+        ? [new SearchHint(Strings.Get("HintNpc"), "Hanniboul Smisse"), new SearchHint(Strings.Get("HintObjective"), "Donjon Kanniboul"), new SearchHint(Strings.Get("HintObjective"), "Utiliser le canon pour se rendre sur l'île de Moon")]
+        : [];
+
+    [Fact]
+    public void Une_quete_se_trouve_par_un_objectif_du_jeu()
+    {
+        var trouve = QuestSearch.Search([Boules], [], [], [], "kanniboul", questHints: Indices);
+
+        Assert.Equal(Boules, Assert.Single(trouve.Quests));
+        Assert.Equal($"{Strings.Get("HintObjective")} : Donjon Kanniboul", trouve.Reasons[Boules.Url]);
+    }
+
+    [Fact]
+    public void Le_titre_passe_avant_un_indice()
+    {
+        var moon = Quete(1, "Investigations à Moon.");
+
+        var trouve = QuestSearch.Search([Boules, moon], [], [], [], "moon", questHints: Indices);
+
+        Assert.Equal([moon, Boules], trouve.Quests);
+        Assert.False(trouve.Reasons.ContainsKey(moon.Url));
+    }
+
+    [Fact]
+    public void Les_mots_peuvent_se_partager_entre_titre_et_indice()
+    {
+        var trouve = QuestSearch.Search([Boules], [], [], [], "boules moon", questHints: Indices);
+
+        Assert.Single(trouve.Quests);
+        Assert.StartsWith(Strings.Get("HintObjective"), trouve.Reasons[Boules.Url], StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Sans_indices_la_recherche_lit_les_titres()
+    {
+        Assert.Empty(QuestSearch.Search([Boules], [], [], [], "kanniboul").Quests);
+        Assert.Single(QuestSearch.Search([Boules], [], [], [], "boules").Quests);
+    }
+
+    [Fact]
+    public void Un_donjon_se_trouve_par_son_boss()
+    {
+        var donjon = new DungeonSummary { Id = 1, Title = "Cimetière des Mastodontes", Url = "https://papycha.fr/d1/", SearchKey = "cimetiere des mastodontes", Boss = "Jorbak", Person = "Grand Oldu" };
+
+        var trouve = QuestSearch.Search([], [], [donjon], [], "jorbak");
+
+        Assert.Single(trouve.Dungeons);
+        Assert.Equal($"{Strings.Get("HintBoss")} : Jorbak", trouve.Reasons[donjon.Url]);
+    }
+
+    [Fact]
+    public void Un_guide_se_trouve_par_sa_rubrique_et_reste_hors_des_chemins()
+    {
+        var guide = new PathSummary { Id = -1, Title = "Monter son métier Mineur", Url = "https://papycha.fr/guide-mineur/", SearchKey = "monter son metier mineur", Side = PathSide.Guides, Heading = "GuideHeadingJobs" };
+        var chemin = new PathSummary { Id = 2, Title = "Métiers d'Astrub", Url = "https://papycha.fr/c/", SearchKey = "metiers d astrub" };
+
+        var trouve = QuestSearch.Search([], [], [], [guide, chemin], QuestSearch.Normalize(Strings.Get("GuideHeadingJobs")));
+
+        Assert.Equal(guide, Assert.Single(trouve.Guides));
+        Assert.DoesNotContain(guide, trouve.Paths);
+    }
+
+    [Fact]
+    public void La_zone_d_une_quete_ne_la_fait_pas_trouver()
+    {
+        var quete = Quete(9, "Le maître des clefs") with { SectionId = 135, SectionIds = [135] };
+
+        var trouve = QuestSearch.Search([quete], [new QuestSection { Id = 135, Name = "Île de Frigost" }], [], [], "frigost", questHints: _ => []);
+
+        Assert.Empty(trouve.Quests);
+    }
 }
