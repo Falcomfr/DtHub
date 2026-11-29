@@ -251,6 +251,7 @@ public static class QuestCatalogMerge
                 Person = Pick(update.Person, known.Person),
                 Key = Pick(update.Key, known.Key),
                 SoulStone = Pick(update.SoulStone, known.SoulStone),
+                Boss = Pick(update.Boss, known.Boss),
             });
         }
 

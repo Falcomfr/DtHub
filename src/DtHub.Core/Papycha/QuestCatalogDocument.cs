@@ -74,8 +74,11 @@ public sealed class QuestCatalogDocument
     /// quests as dungeons. The client now leaves them out, but a catalog
     /// merged since kept them in its dungeon list: rebuilt from the
     /// embedded one, it loses them.
+    ///
+    /// Version 19: each dungeon keeps its boss, searched on. A catalog merged
+    /// before would only learn it once the site changes again.
     /// </summary>
-    public const int CurrentSchemaVersion = 18;
+    public const int CurrentSchemaVersion = 19;
 
     public int SchemaVersion { get; set; } = CurrentSchemaVersion;
 

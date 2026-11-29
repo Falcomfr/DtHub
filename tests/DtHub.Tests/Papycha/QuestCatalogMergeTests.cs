@@ -240,7 +240,7 @@ public class QuestCatalogMergeTests
         var baseline = Baseline(Known(1, "A", 18));
         baseline.Dungeons =
         [
-            new DungeonSummary { Id = 10, Kind = DungeonKind.Dungeon, Title = "Abraknydes", Level = 90, Key = "Clef des Abraknydes", SoulStone = "Moyenne" },
+            new DungeonSummary { Id = 10, Kind = DungeonKind.Dungeon, Title = "Abraknydes", Level = 90, Key = "Clef des Abraknydes", SoulStone = "Moyenne", Boss = "Abraknyde Ancestral" },
             new DungeonSummary { Id = 11, Kind = DungeonKind.Raid, Title = "Dark Vlad", Level = 200 },
         ];
 
@@ -249,7 +249,7 @@ public class QuestCatalogMergeTests
             dungeons:
             [
                 new DungeonSummary { Id = 10, Kind = DungeonKind.Dungeon, Title = "Abraknydes", Level = 100, Position = "[-9,-14]" },
-                new DungeonSummary { Id = 12, Kind = DungeonKind.Lair, Title = "Arakne", Level = 10 },
+                new DungeonSummary { Id = 12, Kind = DungeonKind.Lair, Title = "Arakne", Level = 10, Boss = "Arakne Majeure" },
             ]);
 
         Assert.Equal([10, 11, 12], merged.Dungeons.Select(d => d.Id));
@@ -258,6 +258,8 @@ public class QuestCatalogMergeTests
         Assert.Equal("[-9,-14]", refreshed.Position);
         Assert.Equal("Clef des Abraknydes", refreshed.Key);
         Assert.Equal("Moyenne", refreshed.SoulStone);
+        Assert.Equal("Abraknyde Ancestral", refreshed.Boss);
+        Assert.Equal("Arakne Majeure", merged.Dungeons.Single(d => d.Id == 12).Boss);
         Assert.Equal(QuestSearch.Normalize("Arakne"), merged.Dungeons.Single(d => d.Id == 12).SearchKey);
     }
 

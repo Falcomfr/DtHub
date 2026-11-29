@@ -252,6 +252,7 @@ public sealed partial class PapychaClient : IPapychaClient
             Person = Decode(item.ContactNpc),
             Key = Decode(item.Key?.Name),
             SoulStone = SoulStone(item.SoulStoneSize),
+            Boss = Decode(item.Boss),
         };
     }
 
@@ -362,6 +363,8 @@ public sealed partial class PapychaClient : IPapychaClient
 
         [JsonPropertyName("soul_stone_size")]
         public JsonElement SoulStoneSize { get; set; }
+
+        public string? Boss { get; set; }
     }
 
     private sealed class PathPayload

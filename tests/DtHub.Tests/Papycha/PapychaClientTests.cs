@@ -158,8 +158,8 @@ public class PapychaClientTests
             ["dungeons?per_page=100&page=1"] = """
                 {"items":[
                   {"id":1452,"name":"[Donjon] Abraknydes","url":"https://papycha.fr/donjon-des-abraknydes/","kind":"dungeon","level":90,
-                   "entrance_coordinates":"[-9,-14]","contact_npc":"Tronkny Baussope","key":{"id":1175,"name":"Clef des Abraknydes"},"soul_stone_size":"Moyenne"},
-                  {"id":9,"name":"[Tanière] Arakne","url":"https://papycha.fr/taniere-arakne/","kind":"den","level":null,"key":null},
+                   "entrance_coordinates":"[-9,-14]","contact_npc":"Tronkny Baussope","key":{"id":1175,"name":"Clef des Abraknydes"},"soul_stone_size":"Moyenne","boss":"Abraknyde Ancestral"},
+                  {"id":9,"name":"[Tanière] Arakne","url":"https://papycha.fr/taniere-arakne/","kind":"den","level":null,"key":null,"boss":null},
                   {"id":8,"name":"[Raid] Belladone","url":"https://papycha.fr/raid/","kind":"raid","level":200}
                 ],"total":3,"total_pages":1}
                 """,
@@ -176,6 +176,8 @@ public class PapychaClientTests
         Assert.Equal("Tronkny Baussope", abra.Person);
         Assert.Equal("Clef des Abraknydes", abra.Key);
         Assert.Equal("Moyenne", abra.SoulStone);
+        Assert.Equal("Abraknyde Ancestral", abra.Boss);
+        Assert.Equal(string.Empty, dungeons[1].Boss);
         Assert.Equal(DungeonKind.Lair, dungeons[1].Kind);
         Assert.Equal("Arakne", dungeons[1].Title);
         Assert.Equal(string.Empty, dungeons[1].Key);
