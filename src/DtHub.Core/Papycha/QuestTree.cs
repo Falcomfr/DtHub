@@ -35,6 +35,9 @@ public sealed class QuestTree
     /// <summary>The character's recommended quests and series, ranked by combined score.</summary>
     public const int ProfitSection = -106;
 
+    /// <summary>Papycha's guides (<see cref="PapychaGuides"/>), by heading.</summary>
+    public const int GuideSection = -107;
+
     /// <summary>
     /// The chevron that separates the levels of a breadcrumb trail. It lives
     /// here because three places used to write it each on their own: the
@@ -115,9 +118,12 @@ public sealed class QuestTree
     /// </summary>
     public IReadOnlyList<PathSummary> Paths(PathSide side) =>
     [
-        .. _catalog.Catalog.Paths.Where(p => p.Side == side && (side == PathSide.Quests
-            ? PathTarget.ZoneOf(p, _catalog.Catalog.Sections) == 0
-            : PathOf(p) is null)),
+        .. _catalog.Catalog.Paths.Where(p => p.Side == side && side switch
+        {
+            PathSide.Quests => PathTarget.ZoneOf(p, _catalog.Catalog.Sections) == 0,
+            PathSide.Dungeons => PathOf(p) is null,
+            _ => true,
+        }),
     ];
 
     /// <summary>The quest paths a zone takes, listed at its head.</summary>
@@ -183,6 +189,11 @@ public sealed class QuestTree
     public int SectionOf(PathSummary path)
     {
         ArgumentNullException.ThrowIfNull(path);
+
+        if (path.Side == PathSide.Guides)
+        {
+            return GuideSection;
+        }
 
         if (path.Side == PathSide.Dungeons)
         {

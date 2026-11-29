@@ -229,9 +229,10 @@ public sealed class QuestCatalogService : IDisposable
     /// Searches zones, successes, and quests all at once, never touching the
     /// network.
     /// </summary>
-    public QuestSearchResults SearchAll(string? query, int limit = 50) =>
+    public QuestSearchResults SearchAll(
+        string? query, int limit = 50, Func<QuestSummary, IReadOnlyList<SearchHint>>? questHints = null) =>
         QuestSearch.Search(
-            Catalog.Quests, Catalog.Sections, Catalog.Dungeons, Catalog.Paths, query, limit);
+            Catalog.Quests, Catalog.Sections, Catalog.Dungeons, Catalog.Paths, query, limit, questHints);
 
     /// <summary>
     /// Quests in a section, sorted by title.

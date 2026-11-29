@@ -248,6 +248,22 @@ public class QuestTreeTests
     }
 
     [Fact]
+    public async Task Un_guide_reste_sous_les_guides_meme_s_il_nomme_une_zone_ou_un_donjon()
+    {
+        var client = new FakePapychaClient().WithQuest(1, "Q", 131).WithSection(131, "Île d'Otomaï");
+        client.Dungeons.Add(new DungeonSummary { Id = 5744, Kind = DungeonKind.Dungeon, Title = "Canopée du Kimbo", Level = 60 });
+        client.Guides = new PapychaGuideList { Guides = [new GuideEntry("Restat sur Otomaï, Canopée du Kimbo", "https://papycha.fr/restat/", "GuideHeadingStart")] };
+
+        var (tree, _) = await BuildAsync(client);
+
+        var guide = Assert.Single(tree.Paths(PathSide.Guides));
+        Assert.Equal(QuestTree.GuideSection, tree.SectionOf(guide));
+        Assert.Empty(tree.Paths(PathSide.Quests));
+        Assert.Empty(tree.PathsIn(131));
+        Assert.DoesNotContain(tree.DungeonNodes(), n => n.Path is not null);
+    }
+
+    [Fact]
     public async Task Un_intertitre_de_succes_porte_la_fourchette_de_ses_niveaux()
     {
         var client = new FakePapychaClient()

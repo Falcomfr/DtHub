@@ -226,6 +226,11 @@ public sealed partial class QuestViewModel : ObservableObject, IDisposable
     /// <summary>The item names the names cache holds, by game item id: the gift's hover names those.</summary>
     private IReadOnlyDictionary<int, string> _itemNames = new Dictionary<int, string>();
 
+    private IReadOnlyDictionary<int, string> _monsterNames = new Dictionary<int, string>();
+
+    /// <summary>Each quest's search hints, built on first search; cleared when the facts change.</summary>
+    private readonly Dictionary<int, IReadOnlyList<SearchHint>> _hints = [];
+
     /// <summary>By series name as the catalog shows it: the achievements made of quests, objectives and rewards.</summary>
     private IReadOnlyDictionary<string, AchievementGoal> _seriesRewards = new Dictionary<string, AchievementGoal>();
 
@@ -343,6 +348,8 @@ public sealed partial class QuestViewModel : ObservableObject, IDisposable
         _dungeonNames = names?.Dungeons.ToDictionary(d => d.Key, d => d.Value.Name) ?? [];
         _dungeonRooms = names?.Dungeons.ToDictionary(d => d.Key, d => d.Value.Rooms) ?? [];
         _itemNames = names?.Items ?? [];
+        _monsterNames = names?.Monsters ?? [];
+        _hints.Clear();
         _seriesRewards = (names?.AchievementRewards ?? [])
             .Where(r => names!.Achievements.ContainsKey(r.Key) && _touchNames.Table.Whole.ContainsKey(r.Key))
             .GroupBy(r => names!.Achievements[r.Key])
@@ -1520,7 +1527,21 @@ public sealed partial class QuestViewModel : ObservableObject, IDisposable
             QuestTree.Combien(_tree.Fighting(DungeonKind.Lair).Count, "WordLair", "WordLairs"),
             Id: QuestTree.LairSection,
             Glyph: QuestNodeGlyph.Lairs));
+        Nodes.Add(new QuestNode(
+            QuestNodeKind.Branch,
+            Strings.Get("Guides"),
+            QuestTree.Combien(_tree.Paths(PathSide.Guides).Count, "WordGuide", "WordGuides"),
+            Id: QuestTree.GuideSection,
+            Glyph: QuestNodeGlyph.Route));
     }
+
+    /// <summary>The guides' headings, in the order the branch lists them.</summary>
+    private static readonly string[] GuideHeadings =
+    [
+        "GuideHeadingStart", "GuideHeadingInterface", "GuideHeadingJobs", "GuideHeadingLegendaryWeapons",
+        "GuideHeadingIncarnations", "GuideHeadingDofusItems", "GuideHeadingMounts", "GuideHeadingAchievements",
+        "GuideHeadingAttitudes", "GuideHeadingEvents",
+    ];
 
 
     /// <summary>
@@ -1574,6 +1595,30 @@ public sealed partial class QuestViewModel : ObservableObject, IDisposable
                          .Select(QuestTree.NodeOf)))
             {
                 Nodes.Add(Marked(node));
+            }
+
+            return;
+        }
+
+        if (section == QuestTree.GuideSection)
+        {
+            Breadcrumb = Strings.Get("Guides");
+            SetBack(target: 0);
+
+            // A heading the code does not know yet still shows, last.
+            foreach (var heading in _tree.Paths(PathSide.Guides)
+                         .GroupBy(g => g.Heading)
+                         .OrderBy(g => Array.IndexOf(GuideHeadings, g.Key) is var at and >= 0 ? at : int.MaxValue))
+            {
+                Nodes.Add(new QuestNode(
+                    QuestNodeKind.Section,
+                    Strings.Get(heading.Key),
+                    QuestTree.Combien(heading.Count(), "WordGuide", "WordGuides")));
+
+                foreach (var guide in heading.OrderBy(g => g.Title, StringComparer.CurrentCulture))
+                {
+                    Nodes.Add(QuestTree.NodeOf(guide));
+                }
             }
 
             return;
@@ -2135,6 +2180,76 @@ public sealed partial class QuestViewModel : ObservableObject, IDisposable
         ShowSection(_backTarget);
     }
 
+    /// <summary>" · objectif : Donjon Kanniboul" for a row found by something else than its title.</summary>
+    private static string? Why(QuestSearchResults found, string url) =>
+        found.Reasons.TryGetValue(url, out var reason) ? " · " + reason : null;
+
+    /// <summary>
+    /// What a quest can be found by besides its title: its starting NPC, then
+    /// its objectives as the game's data names them, in the interface
+    /// language. Before the facts are read, the NPC alone.
+    /// </summary>
+    private IReadOnlyList<SearchHint> HintsOf(QuestSummary quest)
+    {
+        if (_hints.TryGetValue(quest.Id, out var known))
+        {
+            return known;
+        }
+
+        List<SearchHint> hints = [];
+
+        if (quest.StartPerson.Length > 0)
+        {
+            hints.Add(new SearchHint(Strings.Get("HintNpc"), quest.StartPerson));
+        }
+
+        if (_facts?.GetValueOrDefault(quest.Id) is { } facts)
+        {
+            var label = Strings.Get("HintObjective");
+
+            foreach (var objective in facts.Objectives)
+            {
+                foreach (var text in ObjectiveNames(objective))
+                {
+                    hints.Add(new SearchHint(label, text));
+                }
+            }
+        }
+
+        // Only cached once the facts are there: before, a later search must see them.
+        IReadOnlyList<SearchHint> result = [.. hints.Where(h => h.Key.Length > 0).DistinctBy(h => h.Key)];
+
+        if (_facts is not null)
+        {
+            _hints[quest.Id] = result;
+        }
+
+        return result;
+    }
+
+    /// <summary>The names an objective holds: its text, the monster or item it names.</summary>
+    private IEnumerable<string> ObjectiveNames(TouchObjective objective)
+    {
+        if (objective.Text is { Length: > 0 } text)
+        {
+            yield return text;
+        }
+
+        var p = objective.Parameters;
+        var named = objective.TypeId switch
+        {
+            6 or 7 or 14 when p.Length > 0 => _monsterNames.GetValueOrDefault(p[0]),
+            12 when p.Length > 1 => _monsterNames.GetValueOrDefault(p[1]),
+            2 or 3 when p.Length > 1 => _itemNames.GetValueOrDefault(p[1]),
+            _ => null,
+        };
+
+        if (named is { Length: > 0 })
+        {
+            yield return named;
+        }
+    }
+
     /// <summary>
     /// Results of a search. It covers every quest, whatever section is open:
     /// we are searching for a name, not a filing.
@@ -2146,7 +2261,7 @@ public sealed partial class QuestViewModel : ObservableObject, IDisposable
 
         Nodes.Clear();
 
-        var found = _catalog.SearchAll(query, limit: 60);
+        var found = _catalog.SearchAll(query, limit: 60, HintsOf);
 
         if (found.Zones.Count > 0)
         {
@@ -2211,7 +2326,7 @@ public sealed partial class QuestViewModel : ObservableObject, IDisposable
 
             foreach (var place in places)
             {
-                Nodes.Add(Marked(QuestTree.NodeOf(place) with { Glyph = QuestTree.GlyphOf(kind) }));
+                Nodes.Add(Marked(QuestTree.NodeOf(place) with { Glyph = QuestTree.GlyphOf(kind), Suffix = Why(found, place.Url) }));
             }
         }
 
@@ -2229,13 +2344,27 @@ public sealed partial class QuestViewModel : ObservableObject, IDisposable
             }
         }
 
+        if (found.Guides.Count > 0)
+        {
+            Nodes.Add(new QuestNode(
+                QuestNodeKind.Section,
+                Strings.Get("Guides"),
+                QuestTree.Combien(found.Guides.Count, "WordGuide", "WordGuides")));
+
+            foreach (var guide in found.Guides)
+            {
+                Nodes.Add(QuestTree.NodeOf(guide) with { Suffix = Why(found, guide.Url) });
+            }
+        }
+
         if (found.Quests.Count > 0)
         {
             Nodes.Add(new QuestNode(QuestNodeKind.Section, Strings.Get("Quests"), QuestTree.Nombre(found.Quests.Count)));
 
             foreach (var quest in found.Quests)
             {
-                Nodes.Add(Marked(_tree.NodeOf(quest)));
+                var node = Marked(_tree.NodeOf(quest));
+                Nodes.Add(node with { Suffix = Why(found, quest.Url) ?? node.Suffix });
             }
         }
 
@@ -2971,7 +3100,12 @@ public sealed partial class QuestViewModel : ObservableObject, IDisposable
         (_current is { } lue ? SectionSeen(lue) : (int?)null)
         ?? (_currentDungeon is { } place ? QuestTree.SectionOf(place) : (int?)null)
         ?? (_currentPath is { } road
-            ? road.Side == PathSide.Dungeons ? QuestTree.DungeonPathSection : QuestTree.QuestPathSection
+            ? road.Side switch
+            {
+                PathSide.Dungeons => QuestTree.DungeonPathSection,
+                PathSide.Guides => QuestTree.GuideSection,
+                _ => QuestTree.QuestPathSection,
+            }
             : (int?)null);
 
     /// <summary>

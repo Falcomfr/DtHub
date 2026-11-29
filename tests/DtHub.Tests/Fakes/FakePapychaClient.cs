@@ -113,6 +113,11 @@ public sealed class FakePapychaClient : IPapychaClient, IQuestCatalogSnapshot
     /// <summary>How many times the shipped catalog was read.</summary>
     public int SnapshotLoads { get; private set; }
 
+    /// <summary>The hand-filed list laid over the catalogue.</summary>
+    public PapychaGuideList Guides { get; set; } = PapychaGuideList.Empty;
+
+    public PapychaGuideList LoadGuides() => Guides;
+
     public QuestCatalogDocument Load()
     {
         SnapshotLoads++;
