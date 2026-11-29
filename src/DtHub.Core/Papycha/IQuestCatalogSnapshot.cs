@@ -18,4 +18,7 @@ public interface IQuestCatalogSnapshot
     /// the snapshot cannot be read.
     /// </summary>
     QuestCatalogDocument Load();
+
+    /// <summary>The hand-filed guides and quests laid over the catalogue; empty if unreadable.</summary>
+    PapychaGuideList LoadGuides() => PapychaGuideList.Empty;
 }

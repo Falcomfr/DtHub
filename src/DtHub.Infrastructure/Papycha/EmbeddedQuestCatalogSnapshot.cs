@@ -20,6 +20,8 @@ public sealed partial class EmbeddedQuestCatalogSnapshot : IQuestCatalogSnapshot
 {
     private const string ResourceName = "DtHub.Infrastructure.papycha-catalog.json";
 
+    private const string GuidesResourceName = "DtHub.Infrastructure.papycha-guides.json";
+
     private readonly ILogger<EmbeddedQuestCatalogSnapshot> _logger;
 
     public EmbeddedQuestCatalogSnapshot(ILogger<EmbeddedQuestCatalogSnapshot> logger) =>
@@ -59,6 +61,31 @@ public sealed partial class EmbeddedQuestCatalogSnapshot : IQuestCatalogSnapshot
             LogUnavailable(exception.Message);
 
             return new QuestCatalogDocument();
+        }
+    }
+
+    public PapychaGuideList LoadGuides()
+    {
+        try
+        {
+            using var stream = typeof(EmbeddedQuestCatalogSnapshot).Assembly.GetManifestResourceStream(GuidesResourceName);
+
+            if (stream is null)
+            {
+                LogUnavailable(LogMessages.Translate("ressource absente de l'assemblage"));
+
+                return PapychaGuideList.Empty;
+            }
+
+            return JsonSerializer.Deserialize<PapychaGuideList>(
+                stream, JsonDocumentStore<QuestCatalogDocument>.SerializerOptions) ?? PapychaGuideList.Empty;
+        }
+        catch (JsonException exception)
+        {
+            // Without the list the window shows what the API serves, nothing is lost.
+            LogUnavailable(exception.Message);
+
+            return PapychaGuideList.Empty;
         }
     }
 

@@ -1,0 +1,549 @@
+﻿{
+  "guides": [
+    {
+      "title": "Les Graines de Goroku",
+      "url": "https://papycha.fr/les-graines-de-goroku/",
+      "heading": "GuideHeadingAchievements"
+    },
+    {
+      "title": "Les avis de recherche",
+      "url": "https://papycha.fr/les-avis-de-recherche/",
+      "heading": "GuideHeadingAchievements"
+    },
+    {
+      "title": "Les succès en combats",
+      "url": "https://papycha.fr/les-succes-en-combats/",
+      "heading": "GuideHeadingAchievements"
+    },
+    {
+      "title": "Succès de donjons",
+      "url": "https://papycha.fr/succes-donjons/",
+      "heading": "GuideHeadingAchievements"
+    },
+    {
+      "title": "Être plus royaliste que le roi",
+      "url": "https://papycha.fr/succes-etre-plus-royaliste-que-le-roi/",
+      "heading": "GuideHeadingAchievements"
+    },
+    {
+      "title": "Attitudes Pierre feuille ciseaux",
+      "url": "https://papycha.fr/attitudes-pierre-feuille-ciseaux/",
+      "heading": "GuideHeadingAttitudes"
+    },
+    {
+      "title": "Clepsydre",
+      "url": "https://papycha.fr/attitude-clepsydre/",
+      "heading": "GuideHeadingAttitudes"
+    },
+    {
+      "title": "Obtention des attitudes",
+      "url": "https://papycha.fr/obtention-des-attitudes/",
+      "heading": "GuideHeadingAttitudes"
+    },
+    {
+      "title": "Supplier",
+      "url": "https://papycha.fr/attitude-supplier/",
+      "heading": "GuideHeadingAttitudes"
+    },
+    {
+      "title": "Calculateurs les Taux d’Obtention des Dofus",
+      "url": "https://papycha.fr/calculer-le-taux-de-drop-des-dofus/",
+      "heading": "GuideHeadingDofusItems"
+    },
+    {
+      "title": "Comment obtenir le Nomoon",
+      "url": "https://papycha.fr/guide-comment-obtenir-le-nomoon/",
+      "heading": "GuideHeadingDofusItems"
+    },
+    {
+      "title": "Comment obtenir un Masque Kanniboul",
+      "url": "https://papycha.fr/guide-comment-obtenir-un-masque-kanniboul/",
+      "heading": "GuideHeadingDofusItems"
+    },
+    {
+      "title": "Domakuro,Dorigami et Dofus tacheté",
+      "url": "https://papycha.fr/domakurodorigami-et-dofus-tachete/",
+      "heading": "GuideHeadingDofusItems"
+    },
+    {
+      "title": "Le Dofus Cawotte",
+      "url": "https://papycha.fr/tutoriel-le-dofus-cawotte/",
+      "heading": "GuideHeadingDofusItems"
+    },
+    {
+      "title": "Le Dofus des Glaces",
+      "url": "https://papycha.fr/tutoriel-le-dofus-des-glaces/",
+      "heading": "GuideHeadingDofusItems"
+    },
+    {
+      "title": "Le drop",
+      "url": "https://papycha.fr/guide-le-drop/",
+      "heading": "GuideHeadingDofusItems"
+    },
+    {
+      "title": "Les Boucliers",
+      "url": "https://papycha.fr/les-boucliers/",
+      "heading": "GuideHeadingDofusItems"
+    },
+    {
+      "title": "Les Dofus sur DOFUS Touch",
+      "url": "https://papycha.fr/les-dofus-sur-dofus-touch/",
+      "heading": "GuideHeadingDofusItems"
+    },
+    {
+      "title": "Les friandises",
+      "url": "https://papycha.fr/les-friandises/",
+      "heading": "GuideHeadingDofusItems"
+    },
+    {
+      "title": "Les trophées",
+      "url": "https://papycha.fr/guide-les-trophees/",
+      "heading": "GuideHeadingDofusItems"
+    },
+    {
+      "title": "Obtenir le sort Cawotte",
+      "url": "https://papycha.fr/obtenir-le-sort-cawotte/",
+      "heading": "GuideHeadingDofusItems"
+    },
+    {
+      "title": "Kolizéum, liste des cartes",
+      "url": "https://papycha.fr/kolizeum-liste-des-cartes/",
+      "heading": "GuideHeadingEvents"
+    },
+    {
+      "title": "La Foire du Trool",
+      "url": "https://papycha.fr/guide-la-foire-du-trool/",
+      "heading": "GuideHeadingEvents"
+    },
+    {
+      "title": "Le Dédale",
+      "url": "https://papycha.fr/guide-le-dedale/",
+      "heading": "GuideHeadingEvents"
+    },
+    {
+      "title": "Le Hurledent",
+      "url": "https://papycha.fr/le-hurledent/",
+      "heading": "GuideHeadingEvents"
+    },
+    {
+      "title": "Le Minotoboule de Nowel",
+      "url": "https://papycha.fr/le-minotoboule-de-nowel/",
+      "heading": "GuideHeadingEvents"
+    },
+    {
+      "title": "Les Missions Journalières",
+      "url": "https://papycha.fr/tutoriel-les-missions-journalieres/",
+      "heading": "GuideHeadingEvents"
+    },
+    {
+      "title": "Les réseaux de sram",
+      "url": "https://papycha.fr/les-reseaux-de-sram/",
+      "heading": "GuideHeadingEvents"
+    },
+    {
+      "title": "L’izyokaya ambulant : le mystère de la taverne itinérante",
+      "url": "https://papycha.fr/lizyokaya-ambulant-le-mystere-de-la-taverne-itinerante/",
+      "heading": "GuideHeadingEvents"
+    },
+    {
+      "title": "Événements saisonniers",
+      "url": "https://papycha.fr/evenements-saisonniers/",
+      "heading": "GuideHeadingEvents"
+    },
+    {
+      "title": "La baguette de Kloug",
+      "url": "https://papycha.fr/la-baguette-de-kloug/",
+      "heading": "GuideHeadingIncarnations"
+    },
+    {
+      "title": "La dague de Grouillot",
+      "url": "https://papycha.fr/la-dague-de-grouillot/",
+      "heading": "GuideHeadingIncarnations"
+    },
+    {
+      "title": "La pioche de Grizou",
+      "url": "https://papycha.fr/la-pioche-de-grizou/",
+      "heading": "GuideHeadingIncarnations"
+    },
+    {
+      "title": "Le Marteau de Klume",
+      "url": "https://papycha.fr/le-marteau-de-klume/",
+      "heading": "GuideHeadingIncarnations"
+    },
+    {
+      "title": "Le bâton de Gobeuf",
+      "url": "https://papycha.fr/baton-de-gobeuf/",
+      "heading": "GuideHeadingIncarnations"
+    },
+    {
+      "title": "Le bâton de Logram",
+      "url": "https://papycha.fr/le-baton-de-logram/",
+      "heading": "GuideHeadingIncarnations"
+    },
+    {
+      "title": "Le marteau de Mirh",
+      "url": "https://papycha.fr/le-marteau-de-mirh/",
+      "heading": "GuideHeadingIncarnations"
+    },
+    {
+      "title": "Le marteau d’Hectaupe",
+      "url": "https://papycha.fr/le-marteau-dhectaupe/",
+      "heading": "GuideHeadingIncarnations"
+    },
+    {
+      "title": "Les Dagues d’Hichète",
+      "url": "https://papycha.fr/les-dagues-hichete/",
+      "heading": "GuideHeadingIncarnations"
+    },
+    {
+      "title": "Les incarnations",
+      "url": "https://papycha.fr/guides/les-incarnations/",
+      "heading": "GuideHeadingIncarnations"
+    },
+    {
+      "title": "L’arc de Laikteur",
+      "url": "https://papycha.fr/larc-de-laikteur/",
+      "heading": "GuideHeadingIncarnations"
+    },
+    {
+      "title": "L’épée de Grüt",
+      "url": "https://papycha.fr/lepee-de-grut/",
+      "heading": "GuideHeadingIncarnations"
+    },
+    {
+      "title": "Faire un skin",
+      "url": "https://papycha.fr/tutoriel-faire-un-skin/",
+      "heading": "GuideHeadingInterface"
+    },
+    {
+      "title": "La barre de raccourcis",
+      "url": "https://papycha.fr/la-barre-de-raccourcis/",
+      "heading": "GuideHeadingInterface"
+    },
+    {
+      "title": "Le système de Drag and Drop",
+      "url": "https://papycha.fr/le-systeme-de-drag-and-drop/",
+      "heading": "GuideHeadingInterface"
+    },
+    {
+      "title": "Modifier son personnage",
+      "url": "https://papycha.fr/tutoriel-modifier-son-personnage/",
+      "heading": "GuideHeadingInterface"
+    },
+    {
+      "title": "Notifications rapides en combat",
+      "url": "https://papycha.fr/notifications-rapides-en-combat/",
+      "heading": "GuideHeadingInterface"
+    },
+    {
+      "title": "La forgemagie",
+      "url": "https://papycha.fr/guide-la-forgemagie/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Les protecteurs de ressources",
+      "url": "https://papycha.fr/les-protecteurs-de-ressources/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Mineur",
+      "url": "https://papycha.fr/guide-mineur/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Monter son métier Forgemage de Dagues",
+      "url": "https://papycha.fr/monter-son-metier-forgemage-de-dagues/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Monter son métier Forgemage de Haches",
+      "url": "https://papycha.fr/monter-son-metier-forgemage-de-haches/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Monter son métier Forgemage de Marteaux",
+      "url": "https://papycha.fr/monter-son-metier-forgemage-de-marteaux/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Monter son métier Forgemage de Pelles",
+      "url": "https://papycha.fr/monter-son-metier-forgemage-de-pelles/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Monter son métier Forgemage d’Epée",
+      "url": "https://papycha.fr/monter-son-metier-forgemage-depee/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Monter son métier Forgeur de Dagues",
+      "url": "https://papycha.fr/monter-son-metier-forgeur-de-dagues/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Monter son métier Forgeur de Haches",
+      "url": "https://papycha.fr/monter-son-metier-forgeur-de-haches/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Monter son métier Forgeur d’Epée",
+      "url": "https://papycha.fr/monter-son-metier-forgeur-depee/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Monter son métier Sculptemage de Baguettes",
+      "url": "https://papycha.fr/monter-son-metier-sculptemage-de-baguettes/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Monter son métier Sculptemage de Bâtons",
+      "url": "https://papycha.fr/monter-son-metier-sculptemage-de-batons/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Monter son métier Sculptemage d’Arcs",
+      "url": "https://papycha.fr/monter-son-metier-sculptemage-darcs/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Monter son métier Sculpteur d’Arcs",
+      "url": "https://papycha.fr/monter-son-metier-sculpteur-darcs/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Monter son métier de récolteur",
+      "url": "https://papycha.fr/monter-son-metier-de-recolteur/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Monter son métier d’artisan",
+      "url": "https://papycha.fr/monter-son-metier-dartisan/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Taux de brisage",
+      "url": "https://papycha.fr/taux-de-brisage/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Taux de brisement",
+      "url": "https://papycha.fr/metier-taux-de-brisement/",
+      "heading": "GuideHeadingJobs"
+    },
+    {
+      "title": "Haruka, arc légendaire",
+      "url": "https://papycha.fr/haruka-arc-legendaire/",
+      "heading": "GuideHeadingLegendaryWeapons"
+    },
+    {
+      "title": "Heiji, hache légendaire",
+      "url": "https://papycha.fr/heiji-hache-legendaire/",
+      "heading": "GuideHeadingLegendaryWeapons"
+    },
+    {
+      "title": "Hikura, pelle légendaire",
+      "url": "https://papycha.fr/guide-hikura-pelle-legendaire/",
+      "heading": "GuideHeadingLegendaryWeapons"
+    },
+    {
+      "title": "Izusu, pelle légendaire",
+      "url": "https://papycha.fr/isuzu-la-pelle/",
+      "heading": "GuideHeadingLegendaryWeapons"
+    },
+    {
+      "title": "Kentora, marteau légendaire",
+      "url": "https://papycha.fr/guide-kentora-marteau-legendaire/",
+      "heading": "GuideHeadingLegendaryWeapons"
+    },
+    {
+      "title": "Kinuro, bâton légendaire",
+      "url": "https://papycha.fr/kinuro-le-baton/",
+      "heading": "GuideHeadingLegendaryWeapons"
+    },
+    {
+      "title": "Les Armes Légendaires",
+      "url": "https://papycha.fr/tutoriel-les-armes-legendaires/",
+      "heading": "GuideHeadingLegendaryWeapons"
+    },
+    {
+      "title": "Miyaji, marteau légendaire",
+      "url": "https://papycha.fr/miyaji-marteau-legendaire/",
+      "heading": "GuideHeadingLegendaryWeapons"
+    },
+    {
+      "title": "Momako, dagues légendaires",
+      "url": "https://papycha.fr/momako-dagues-legendaires/",
+      "heading": "GuideHeadingLegendaryWeapons"
+    },
+    {
+      "title": "Numezawa, baguette légendaire",
+      "url": "https://papycha.fr/numezawa-baguette-legendaire/",
+      "heading": "GuideHeadingLegendaryWeapons"
+    },
+    {
+      "title": "Suko, épée légendaire",
+      "url": "https://papycha.fr/suko-epee-legendaire/",
+      "heading": "GuideHeadingLegendaryWeapons"
+    },
+    {
+      "title": "Tamayo, baguette légendaire",
+      "url": "https://papycha.fr/guide-tamayo-baguette-legendaire/",
+      "heading": "GuideHeadingLegendaryWeapons"
+    },
+    {
+      "title": "Tomi, hache légendaire",
+      "url": "https://papycha.fr/guide-tomi-hache-legendaire/",
+      "heading": "GuideHeadingLegendaryWeapons"
+    },
+    {
+      "title": "Familiers et Montilliers",
+      "url": "https://papycha.fr/familiers-et-montilliers/",
+      "heading": "GuideHeadingMounts"
+    },
+    {
+      "title": "Les Dragodindes",
+      "url": "https://papycha.fr/tuto-les-dragodindes/",
+      "heading": "GuideHeadingMounts"
+    },
+    {
+      "title": "Les Panjis",
+      "url": "https://papycha.fr/guide-les-panjis/",
+      "heading": "GuideHeadingMounts"
+    },
+    {
+      "title": "Les compagnons",
+      "url": "https://papycha.fr/guide-les-compagnons/",
+      "heading": "GuideHeadingMounts"
+    },
+    {
+      "title": "Utiliser les enclos",
+      "url": "https://papycha.fr/utiliser-les-enclos/",
+      "heading": "GuideHeadingMounts"
+    },
+    {
+      "title": "Aventure de 0 à 100",
+      "url": "https://papycha.fr/guide-debutant/",
+      "heading": "GuideHeadingStart"
+    },
+    {
+      "title": "Caractéristiques primaires, secondaires, dégâts, passifs de caractéristiques",
+      "url": "https://papycha.fr/guide-caracteristiques-primaires-secondaires-et-les-passifs-de-caracteristiques/",
+      "heading": "GuideHeadingStart"
+    },
+    {
+      "title": "Choisir son alignement",
+      "url": "https://papycha.fr/choisir-son-alignement/",
+      "heading": "GuideHeadingStart"
+    },
+    {
+      "title": "Choix de classe",
+      "url": "https://papycha.fr/choix-de-classe/",
+      "heading": "GuideHeadingStart"
+    },
+    {
+      "title": "Comment XP sur DOFUS Touch",
+      "url": "https://papycha.fr/comment-xp-dofus-touch/",
+      "heading": "GuideHeadingStart"
+    },
+    {
+      "title": "Les parchemins et consommables de caractéristiques",
+      "url": "https://papycha.fr/guide-les-parchemins-et-consommables-de-caracteristiques/",
+      "heading": "GuideHeadingStart"
+    },
+    {
+      "title": "Lutte contre le phishing",
+      "url": "https://papycha.fr/lutte-contre-le-phishing/",
+      "heading": "GuideHeadingStart"
+    },
+    {
+      "title": "Modes de jeu et choix de classes",
+      "url": "https://papycha.fr/tuto-modes-de-jeu-et-choix-de-classes/",
+      "heading": "GuideHeadingStart"
+    },
+    {
+      "title": "Obtenir son 1er Bonus Pack",
+      "url": "https://papycha.fr/obtenir-son-1er-bonus-pack/",
+      "heading": "GuideHeadingStart"
+    },
+    {
+      "title": "Palier d’expérience par niveau sur Dofus Touch",
+      "url": "https://papycha.fr/palier-dexperience-par-niveau-sur-dofus-touch/",
+      "heading": "GuideHeadingStart"
+    },
+    {
+      "title": "Restat sur Otomaï | chemin optimisé",
+      "url": "https://papycha.fr/restat-sur-otomai-chemin-optimise/",
+      "heading": "GuideHeadingStart"
+    },
+    {
+      "title": "Réinitialiser ses points de caractéristiques et de sorts",
+      "url": "https://papycha.fr/guide-reinitialiser-ses-points-de-caracteristiques-et-de-sorts/",
+      "heading": "GuideHeadingStart"
+    },
+    {
+      "title": "S’aventurer dans Astrub",
+      "url": "https://papycha.fr/guide-saventurer-dans-astrub/",
+      "heading": "GuideHeadingStart"
+    },
+    {
+      "title": "sorts spéciaux dans DOFUS Touch",
+      "url": "https://papycha.fr/guide-des-sorts-speciaux-sur-dofus-touch/",
+      "heading": "GuideHeadingStart"
+    }
+  ],
+  "quests": [
+    {
+      "id": 48969,
+      "title": "La fête aux tire-fesses",
+      "url": "https://papycha.fr/quete-la-fete-aux-tire-fesses/",
+      "sectionId": 25,
+      "sectionIds": [
+        25,
+        682
+      ],
+      "recurrence": "Repeatable"
+    },
+    {
+      "id": 49416,
+      "title": "La source des sentiments",
+      "url": "https://papycha.fr/quete-la-source-des-sentiments/",
+      "sectionId": 18,
+      "sectionIds": [
+        18
+      ],
+      "recurrence": "Unknown"
+    },
+    {
+      "id": 48734,
+      "title": "Troubles à Bonta",
+      "url": "https://papycha.fr/quete-troubles-a-bonta/",
+      "sectionId": 657,
+      "sectionIds": [
+        657,
+        682
+      ],
+      "recurrence": "Repeatable"
+    },
+    {
+      "id": 48747,
+      "title": "Troubles à Brâkmar",
+      "url": "https://papycha.fr/quete-troubles-a-brakmar/",
+      "sectionId": 682,
+      "sectionIds": [
+        682
+      ],
+      "recurrence": "Repeatable"
+    },
+    {
+      "id": 49464,
+      "title": "Vols à la charrette",
+      "url": "https://papycha.fr/quete-vols-a-la-charrette/",
+      "sectionId": 18,
+      "sectionIds": [
+        18,
+        682
+      ],
+      "recurrence": "Repeatable"
+    }
+  ]
+}

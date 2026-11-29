@@ -14,6 +14,11 @@ public sealed class QuestCatalogService : IDisposable
     private readonly IPapychaClient _client;
     private readonly IDocumentStore<QuestCatalogDocument> _store;
     private readonly IQuestCatalogSnapshot? _snapshot;
+
+    private PapychaGuideList? _guides;
+
+    // One object, swapped whole: Source is read from the window and from catalogue tasks at once.
+    private volatile Tuple<QuestCatalogDocument, QuestCatalogDocument>? _guided;
     private readonly TouchNameService? _touch;
     private readonly SemaphoreSlim _gate = new(1, 1);
 
@@ -57,7 +62,7 @@ public sealed class QuestCatalogService : IDisposable
     /// The catalog Papycha wrote, in French: the one merged and saved, and the
     /// one paths are matched against.
     /// </summary>
-    public QuestCatalogDocument Source => _current ?? new QuestCatalogDocument();
+    public QuestCatalogDocument Source => Guided(_current ?? new QuestCatalogDocument());
 
     /// <summary>
     /// What the window shows: the catalog in the game's names when they are
@@ -196,7 +201,7 @@ public sealed class QuestCatalogService : IDisposable
 
                 if (await _touch.CachedAsync(language, cancellationToken).ConfigureAwait(false) is { } names)
                 {
-                    view = TouchLocalization.Apply(source, _touch.Table, names, language != "fr");
+                    view = TouchLocalization.Apply(Guided(source), _touch.Table, names, language != "fr");
                 }
             }
 
@@ -306,6 +311,24 @@ public sealed class QuestCatalogService : IDisposable
         }
 
         return _current;
+    }
+
+    /// <summary>
+    /// The catalogue with the hand-filed guides laid over it (<see cref="PapychaGuides"/>),
+    /// computed once per document: <see cref="Source"/> is read on every search.
+    /// </summary>
+    private QuestCatalogDocument Guided(QuestCatalogDocument document)
+    {
+        if (_guided is { } last && ReferenceEquals(last.Item1, document))
+        {
+            return last.Item2;
+        }
+
+        _guides ??= _snapshot?.LoadGuides() ?? PapychaGuideList.Empty;
+        var guided = PapychaGuides.Apply(document, _guides);
+        _guided = Tuple.Create(document, guided);
+
+        return guided;
     }
 
     /// <summary>Call while holding the lock.</summary>
