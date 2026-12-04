@@ -627,7 +627,7 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
     <value>El teléfono niega al PC el acceso a este perfil. Carpeta segura: desbloquéala antes de lanzar. Si no, activa «Depuración USB (ajustes de seguridad)» en las opciones de desarrollador.</value>
   </data>
   <data name="ScrcpyDisplayTimeoutWithAudio" xml:space="preserve">
-    <value>El teléfono no abrió una pantalla virtual a tiempo. Prueba primero sin sonido: en algunas tabletas, activarlo basta para impedir que la pantalla se abra.</value>
+    <value>El teléfono no abrió una pantalla virtual a tiempo. Prueba primero sin sonido: en algunas tabletas, activarlo basta para impedir que la pantalla se abra. Si no, reinicia el teléfono por completo.</value>
   </data>
   <data name="PcSoundOutputMissing" xml:space="preserve">
     <value>Sonido desactivado: Windows no tiene ninguna salida de sonido (auriculares o altavoces), así que el juego se abre sin sonido. Conecta una y reinicia DT Hub para recuperar el sonido.</value>
@@ -1502,7 +1502,7 @@ En un dispositivo {0}, la copia manual se hace por: {1}.</value>
     <value>scrcpy no ha podido arrancar. El detalle está en los registros.</value>
   </data>
   <data name="ScrcpyDisplayTimeout" xml:space="preserve">
-    <value>El teléfono no ha abierto una pantalla virtual a tiempo.</value>
+    <value>El teléfono no ha abierto una pantalla virtual a tiempo. Reinícialo por completo y vuelve a intentarlo.</value>
   </data>
   <data name="ScrcpySessionFailed" xml:space="preserve">
     <value>La sesión de duplicación no se ha podido abrir.</value>

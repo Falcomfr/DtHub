@@ -627,7 +627,7 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
     <value>Le téléphone refuse au PC l'accès à ce profil. Dossier sécurisé : déverrouillez-le avant de lancer. Sinon, activez « Débogage USB (paramètres de sécurité) » dans les options de développement.</value>
   </data>
   <data name="ScrcpyDisplayTimeoutWithAudio" xml:space="preserve">
-    <value>Le téléphone n'a pas ouvert d'écran virtuel à temps. Essayez d'abord sans le son : sur certaines tablettes, l'activer suffit à empêcher l'écran de s'ouvrir.</value>
+    <value>Le téléphone n'a pas ouvert d'écran virtuel à temps. Essayez d'abord sans le son : sur certaines tablettes, l'activer suffit à empêcher l'écran de s'ouvrir. Sinon, redémarrez complètement le téléphone.</value>
   </data>
   <data name="PcSoundOutputMissing" xml:space="preserve">
     <value>Son coupé : Windows n'a aucune sortie son (casque ou haut-parleurs), le jeu s'ouvre donc sans le son. Branchez-en une, puis relancez DT Hub pour retrouver le son.</value>
@@ -1502,7 +1502,7 @@ Sur un appareil {0}, la copie manuelle se fait par : {1}.</value>
     <value>scrcpy n'a pas pu démarrer. Le détail est dans les journaux.</value>
   </data>
   <data name="ScrcpyDisplayTimeout" xml:space="preserve">
-    <value>Le téléphone n'a pas ouvert d'écran virtuel à temps.</value>
+    <value>Le téléphone n'a pas ouvert d'écran virtuel à temps. Redémarrez-le complètement, puis réessayez.</value>
   </data>
   <data name="ScrcpySessionFailed" xml:space="preserve">
     <value>La session de mirroring n'a pas pu s'ouvrir.</value>
