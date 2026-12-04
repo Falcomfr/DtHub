@@ -489,6 +489,9 @@
   <data name="Reconnexion de {device} : {outcome}." xml:space="preserve">
     <value>Reconnecting {device}: {outcome}.</value>
   </data>
+  <data name="Annonces reçues par le PC pendant l'absence de {devices} : {count} ({services})." xml:space="preserve">
+    <value>Announcements heard by the PC while {devices} is missing: {count} ({services}).</value>
+  </data>
   <data name="Relance courte de {instance} impossible ({reason}) : la fenêtre est rouverte." xml:space="preserve">
     <value>Quick restart of {instance} unavailable ({reason}): reopening the window.</value>
   </data>

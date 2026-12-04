@@ -458,6 +458,9 @@ public sealed partial class GameLauncher : IAsyncDisposable
     /// <summary>Last reconnection outcome per phone, logged only when it changes.</summary>
     private readonly Dictionary<string, ReconnectOutcome> _reconnectOutcomes = new(StringComparer.Ordinal);
 
+    /// <summary>The announcements last written while a phone was lost, null when none is.</summary>
+    private string? _announcementsWhileLost;
+
     /// <summary>
     /// What recovery has to say, or <c>null</c>. Joins the same
     /// banner as the heat: that is where one looks when something is
@@ -3689,6 +3692,8 @@ public sealed partial class GameLauncher : IAsyncDisposable
                         .ConfigureAwait(false);
 
                     NoteReconnectOutcomes(outcomes);
+                    await NoteAnnouncementsWhileLostAsync(missing, outcomes, now, cancellationToken)
+                        .ConfigureAwait(false);
 
                     recovered += outcomes.Count(o => o.Value is ReconnectOutcome.ReconnectedToLastAddress
                                                      or ReconnectOutcome.ReconnectedByDiscovery);
@@ -3696,6 +3701,10 @@ public sealed partial class GameLauncher : IAsyncDisposable
                     refused.AddRange(outcomes
                         .Where(o => o.Value == ReconnectOutcome.RefusedByDevice)
                         .Select(o => o.Key));
+                }
+                else
+                {
+                    _announcementsWhileLost = null;
                 }
             }
 
@@ -3732,6 +3741,44 @@ public sealed partial class GameLauncher : IAsyncDisposable
                 _reconnectOutcomes[device] = outcome;
                 LogReconnectOutcome(device, outcome.ToString());
             }
+        }
+    }
+
+    /// <summary>
+    /// While a phone seen within the day stays unfound, what the PC hears on
+    /// the network, written once per change. "NotFound" alone could not tell
+    /// a phone whose announcement never reaches the PC (Public profile,
+    /// firewall, other network) from one DT Hub hears but fails to join
+    /// (2026-11-13, a player re-enabling wireless debugging in vain).
+    /// </summary>
+    private async Task NoteAnnouncementsWhileLostAsync(
+        IReadOnlyList<AndroidDevice> missing,
+        IReadOnlyDictionary<string, ReconnectOutcome> outcomes,
+        DateTimeOffset now,
+        CancellationToken cancellationToken)
+    {
+        var lost = missing
+            .Where(d => !DeviceDormancy.IsDormant(d.LastSeenUtc, now)
+                && outcomes.TryGetValue(d.Id, out var outcome)
+                && outcome == ReconnectOutcome.NotFound)
+            .Select(d => d.Id)
+            .Order(StringComparer.Ordinal)
+            .ToList();
+
+        if (lost.Count == 0)
+        {
+            _announcementsWhileLost = null;
+
+            return;
+        }
+
+        var services = await _adb.ListMdnsServicesAsync(cancellationToken).ConfigureAwait(false);
+        var summary = MdnsService.Summarize(services);
+
+        if (summary != _announcementsWhileLost)
+        {
+            _announcementsWhileLost = summary;
+            LogAnnouncementsWhileLost(string.Join(", ", lost), services.Count, summary);
         }
     }
 
@@ -7578,6 +7625,9 @@ public sealed partial class GameLauncher : IAsyncDisposable
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Reconnexion de {device} : {outcome}.")]
     private partial void LogReconnectOutcome(string device, string outcome);
+
+    [LoggerMessage(Level = LogLevel.Information, Message = "Annonces reçues par le PC pendant l'absence de {devices} : {count} ({services}).")]
+    private partial void LogAnnouncementsWhileLost(string devices, int count, string services);
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Téléphone revenu : réouverture de {name}.")]
     private partial void LogReopenedOnReturn(string name);

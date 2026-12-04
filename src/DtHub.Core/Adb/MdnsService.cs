@@ -32,4 +32,18 @@ public sealed record MdnsService(string Name, string ServiceType, string Host, i
     public bool MatchesSerial(string? serial) =>
         !string.IsNullOrWhiteSpace(serial)
         && Name.Contains(serial, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// The announcements as one log line, sorted so that a mere change of
+    /// order in adb's output does not read as a change. "-" when none.
+    /// </summary>
+    public static string Summarize(IEnumerable<MdnsService> services)
+    {
+        var entries = services
+            .Select(s => $"{s.Name} {(s.IsPairing ? "appairage" : s.IsConnect ? "connexion" : s.ServiceType)} {s.Address}")
+            .Order(StringComparer.Ordinal)
+            .ToList();
+
+        return entries.Count == 0 ? "-" : string.Join(", ", entries);
+    }
 }
