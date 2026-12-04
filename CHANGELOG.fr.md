@@ -11,6 +11,13 @@ Les rubriques suivent celles de l'anglais : `### Ajouté`, `### Modifié`,
 Une entrée tient en une ligne courte qui dit ce que le joueur y gagne ; le
 pourquoi reste dans les commits et dans `docs/DECISIONS.md`.
 
+## [Unreleased]
+
+### Modifié
+
+- Quand le téléphone n'ouvre pas son écran virtuel à temps, le message conseille maintenant de le redémarrer complètement.
+- L'outil adb d'Android passe en platform-tools 37.0.3, téléchargé chez Google au premier lancement.
+
 ## [0.15.7] - 2026-11-29
 
 ### Ajouté

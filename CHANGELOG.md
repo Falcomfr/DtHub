@@ -17,6 +17,13 @@ French or Spanish, and the French one is what the Discord channel receives. The
 Keep each entry to one short line saying what the player gets; the why
 belongs in the commits and in `docs/DECISIONS.md`.
 
+## [Unreleased]
+
+### Changed
+
+- When the phone does not open its virtual display in time, the message now advises restarting it fully.
+- Android's adb tool is updated to platform-tools 37.0.3, downloaded from Google on first launch.
+
 ## [0.15.7] - 2026-11-29
 
 ### Added
