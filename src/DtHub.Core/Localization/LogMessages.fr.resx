@@ -890,4 +890,7 @@
   <data name="Image HD non utilisée pour l'iPhone {name} : elle n'a pas démarré plus tôt dans cette session." xml:space="preserve">
     <value>Image HD non utilisée pour l'iPhone {name} : elle n'a pas démarré plus tôt dans cette session.</value>
   </data>
+  <data name="{name} {version} impossible à mettre en place, repli sur la copie déjà installée {path} : {reason}" xml:space="preserve">
+    <value>{name} {version} impossible à mettre en place, repli sur la copie déjà installée {path} : {reason}</value>
+  </data>
 </root>

@@ -87,10 +87,23 @@ public sealed partial class ArchiveDependencyProvisioner : IDependencyProvisione
         // A cancellation only goes up as such when it was asked for:
         // HttpClient's own timeout throws one too, and it escaped the callers,
         // which only expect this exception, instead of failing the window.
-        catch (Exception exception) when (exception is not DependencyProvisioningException
-                                          && !(exception is OperationCanceledException
-                                               && cancellationToken.IsCancellationRequested))
+        catch (Exception exception) when (!(exception is OperationCanceledException
+                                            && cancellationToken.IsCancellationRequested))
         {
+            // A version its publisher withdrew (platform-tools 37.0.2, 404,
+            // 0.14.1) left updated players without the game: an earlier copy
+            // DT Hub verified and installed still works.
+            if (TryGetEarlierPath(dependency) is { } earlier)
+            {
+                LogFellBack(dependency.DisplayName, dependency.Version, earlier, exception.Message);
+                return earlier;
+            }
+
+            if (exception is DependencyProvisioningException)
+            {
+                throw;
+            }
+
             throw new DependencyProvisioningException(
                 dependency.Key,
                 Strings.Format("DependencyInstallFailed", dependency.DisplayName, exception.Message),
@@ -114,6 +127,34 @@ public sealed partial class ArchiveDependencyProvisioner : IDependencyProvisione
         LogInstalled(dependency.DisplayName, dependency.Version, installRoot);
 
         return executable;
+    }
+
+    /// <summary>
+    /// The executable of the highest earlier version of this tool that DT Hub
+    /// installed, or <c>null</c>. Another tool sharing the key's prefix
+    /// (platform-tools-macos) and an unfinished extraction (.partiel) do not
+    /// parse as a version.
+    /// </summary>
+    private string? TryGetEarlierPath(ExternalDependency dependency)
+    {
+        var prefix = dependency.Key + "-";
+        var relative = string.IsNullOrEmpty(dependency.ArchiveRootDirectory)
+            ? dependency.Executable
+            : Path.Combine(dependency.ArchiveRootDirectory, dependency.Executable);
+
+        if (!Directory.Exists(_paths.ToolsDirectory))
+        {
+            return null;
+        }
+
+        return Directory.EnumerateDirectories(_paths.ToolsDirectory, prefix + "*")
+            .Select(folder => (
+                Path: Path.Combine(folder, relative),
+                Version: Version.TryParse(Path.GetFileName(folder)[prefix.Length..], out var version) ? version : null))
+            .Where(candidate => candidate.Version is not null && File.Exists(candidate.Path))
+            .OrderByDescending(candidate => candidate.Version)
+            .Select(candidate => candidate.Path)
+            .FirstOrDefault();
     }
 
     private string ExecutablePath(ExternalDependency dependency)
@@ -333,4 +374,7 @@ public sealed partial class ArchiveDependencyProvisioner : IDependencyProvisione
 
     [LoggerMessage(Level = LogLevel.Information, Message = "{name} {version} installé dans {path}.")]
     private partial void LogInstalled(string name, string version, string path);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "{name} {version} impossible à mettre en place, repli sur la copie déjà installée {path} : {reason}")]
+    private partial void LogFellBack(string name, string version, string path, string reason);
 }

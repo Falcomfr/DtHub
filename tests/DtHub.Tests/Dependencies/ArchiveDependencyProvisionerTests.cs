@@ -210,6 +210,26 @@ public sealed class ArchiveDependencyProvisionerTests : IDisposable
     }
 
     [Fact]
+    public async Task Une_version_introuvable_se_rabat_sur_la_derniere_copie_installee()
+    {
+        // Google withdrew platform-tools 37.0.2 (404): players who updated
+        // could no longer launch the game, their 37.0.1 still on disk (0.14.1).
+        var tools = new AppPaths(_root).ToolsDirectory;
+
+        foreach (var folder in new[] { "outil-1.0.0", "outil-1.1.0", "outil-macos-9.0.0", "outil-1.2.3.partiel" })
+        {
+            Directory.CreateDirectory(Path.Combine(tools, folder, "outil"));
+            await File.WriteAllTextAsync(Path.Combine(tools, folder, "outil", "outil.exe"), "ancien");
+        }
+
+        var (provisioner, _) = Build([], HttpStatusCode.NotFound);
+
+        var path = await provisioner.EnsureAvailableAsync(Dependency(BuildArchive()), null, CancellationToken.None);
+
+        Assert.Equal(Path.Combine(tools, "outil-1.1.0", "outil", "outil.exe"), path);
+    }
+
+    [Fact]
     public async Task Une_archive_sans_l_executable_attendu_est_rejetee()
     {
         var archive = BuildArchive();
