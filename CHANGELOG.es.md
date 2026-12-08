@@ -10,12 +10,13 @@ Los apartados siguen los del inglés: `### Añadido`, `### Cambiado`,
 Cada entrada cabe en una línea corta que dice lo que gana el jugador; el
 porqué queda en los commits y en `docs/DECISIONS.md`.
 
-## [Unreleased]
+## [0.15.8] - 2026-12-08
 
 ### Cambiado
 
 - Cuando el teléfono no abre su pantalla virtual a tiempo, el mensaje aconseja ahora reiniciarlo por completo.
 - La herramienta adb de Android pasa a platform-tools 37.0.3, descargada de Google en el primer arranque.
+- Si Google retira la versión de adb esperada, DT Hub usa la que ya había instalado en lugar de impedir abrir el juego.
 
 ### Corregido
 
