@@ -18,6 +18,10 @@ pourquoi reste dans les commits et dans `docs/DECISIONS.md`.
 - Quand le téléphone n'ouvre pas son écran virtuel à temps, le message conseille maintenant de le redémarrer complètement.
 - L'outil adb d'Android passe en platform-tools 37.0.3, téléchargé chez Google au premier lancement.
 
+### Corrigé
+
+- La fenêtre « En attente du téléphone » ne surgit plus un instant devant le jeu quand DT Hub est occupé (en ouvrant d'autres comptes par exemple) alors que la liaison Wi-Fi tient.
+
 ## [0.15.7] - 2026-11-29
 
 ### Ajouté

@@ -46,6 +46,8 @@ public sealed class PingSpikes
 
     private DateTimeOffset? _lastAnswer;
 
+    private DateTimeOffset? _lastLoss;
+
     /// <summary>
     /// True once the phone answered and then stayed silent for
     /// <see cref="LinkLostAfter" />. Never for one that never answered: a
@@ -69,7 +71,12 @@ public sealed class PingSpikes
     {
         lock (_gate)
         {
-            return _lastAnswer is { } last && now - last >= span;
+            // A lost ping, not just time: the pings leave from the UI
+            // thread, and one busy 2 s sent none (player, 2026-12-08).
+            return _lastAnswer is { } last
+                && _lastLoss is { } loss
+                && loss > last
+                && now - last >= span;
         }
     }
 
@@ -91,9 +98,13 @@ public sealed class PingSpikes
     {
         var ms = milliseconds ?? (long)Timeout.TotalMilliseconds;
 
-        if (milliseconds is not null)
+        lock (_gate)
         {
-            lock (_gate)
+            if (milliseconds is null)
+            {
+                _lastLoss = at;
+            }
+            else
             {
                 // Pings answer out of order: a late one must not set it back.
                 if (_lastAnswer is null || at > _lastAnswer)

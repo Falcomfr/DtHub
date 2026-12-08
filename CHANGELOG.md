@@ -24,6 +24,10 @@ belongs in the commits and in `docs/DECISIONS.md`.
 - When the phone does not open its virtual display in time, the message now advises restarting it fully.
 - Android's adb tool is updated to platform-tools 37.0.3, downloaded from Google on first launch.
 
+### Fixed
+
+- The "Waiting for the phone" window no longer flashes over the game while DT Hub is busy (opening other accounts, for instance) and the Wi-Fi link holds.
+
 ## [0.15.7] - 2026-11-29
 
 ### Added

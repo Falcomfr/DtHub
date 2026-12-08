@@ -17,6 +17,10 @@ porqué queda en los commits y en `docs/DECISIONS.md`.
 - Cuando el teléfono no abre su pantalla virtual a tiempo, el mensaje aconseja ahora reiniciarlo por completo.
 - La herramienta adb de Android pasa a platform-tools 37.0.3, descargada de Google en el primer arranque.
 
+### Corregido
+
+- La ventana «Esperando al teléfono» ya no aparece un instante delante del juego cuando DT Hub está ocupado (al abrir otras cuentas, por ejemplo) mientras el enlace Wi-Fi sigue bien.
+
 ## [0.15.7] - 2026-11-29
 
 ### Añadido

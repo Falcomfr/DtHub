@@ -84,10 +84,25 @@ public class PingSpikesTests
         var spikes = new PingSpikes();
 
         spikes.Add(Debut, 3);
+        spikes.Add(Debut.AddSeconds(2), null);
 
         Assert.False(spikes.Silent(Debut.AddSeconds(2)));
         Assert.True(spikes.Silent(Debut.AddSeconds(3)));
         Assert.False(spikes.LinkLost(Debut.AddSeconds(3)));
+    }
+
+    [Fact]
+    public void Des_pings_jamais_envoyes_ne_rendent_pas_la_liaison_muette()
+    {
+        // The pings leave from the UI thread: busy 2 s while accounts opened
+        // (player's log, 2026-12-08), none left, and the game hid behind
+        // "the Wi-Fi link is cut" while the phone answered all along.
+        var spikes = new PingSpikes();
+
+        spikes.Add(Debut, 3);
+
+        Assert.False(spikes.Silent(Debut.AddSeconds(3)));
+        Assert.False(spikes.LinkLost(Debut.AddSeconds(20)));
     }
 
     [Fact]
