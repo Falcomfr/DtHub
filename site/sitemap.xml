@@ -348,4 +348,88 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-pc-pixel-motorola.es.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-pc-pixel-motorola.html"/>
   </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-lindo.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-lindo.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-lindo.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-lindo.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-lindo.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-lindo.fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-lindo.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-lindo.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-lindo.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-lindo.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-lindo.es.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-lindo.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-lindo.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-lindo.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-lindo.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-linux.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-linux.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-linux.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-linux.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-linux.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-linux.fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-linux.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-linux.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-linux.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-linux.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-linux.es.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-linux.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-linux.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-linux.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-linux.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-mouse-keyboard.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-mouse-keyboard.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-souris-clavier.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-raton-teclado.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-mouse-keyboard.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-souris-clavier.fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-mouse-keyboard.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-souris-clavier.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-raton-teclado.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-mouse-keyboard.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/dofus-touch-raton-teclado.es.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-mouse-keyboard.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-souris-clavier.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-raton-teclado.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-mouse-keyboard.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/download-dofus-touch-pc.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/download-dofus-touch-pc.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/telecharger-dofus-touch-pc.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/descargar-dofus-touch-pc.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/download-dofus-touch-pc.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/telecharger-dofus-touch-pc.fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/download-dofus-touch-pc.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/telecharger-dofus-touch-pc.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/descargar-dofus-touch-pc.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/download-dofus-touch-pc.html"/>
+  </url>
+  <url>
+    <loc>https://dthub.app/descargar-dofus-touch-pc.es.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dthub.app/download-dofus-touch-pc.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dthub.app/telecharger-dofus-touch-pc.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dthub.app/descargar-dofus-touch-pc.es.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dthub.app/download-dofus-touch-pc.html"/>
+  </url>
 </urlset>

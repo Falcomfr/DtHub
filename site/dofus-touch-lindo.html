@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lindo and No-Emu for DOFUS Touch: risks and alternative</title>
+<meta name="description" content="Lindo and No-Emu run DOFUS Touch on PC without an Android emulator, outside Ankama's terms. What they are, the risk, and another way to play.">
+<link rel="icon" href="app.png">
+<link rel="stylesheet" href="style.css">
+
+<link rel="canonical" href="https://dthub.app/dofus-touch-lindo.html">
+<link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-lindo.html">
+<link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-lindo.fr.html">
+<link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-lindo.es.html">
+<link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-lindo.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DT Hub">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://dthub.app/dofus-touch-lindo.html">
+<meta property="og:title" content="Lindo and No-Emu for DOFUS Touch: risks and alternative">
+<meta property="og:description" content="Lindo and No-Emu run DOFUS Touch on PC without an Android emulator, outside Ankama's terms. What they are, the risk, and another way to play.">
+<meta property="og:image" content="https://dthub.app/screenshots/cadre-a-onglets.en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Lindo and No-Emu for DOFUS Touch: risks and alternative",
+  "description": "Lindo and No-Emu run DOFUS Touch on PC without an Android emulator, outside Ankama's terms. What they are, the risk, and another way to play.",
+  "inLanguage": "en",
+  "url": "https://dthub.app/dofus-touch-lindo.html",
+  "image": "https://dthub.app/screenshots/cadre-a-onglets.en.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Falcom",
+    "url": "https://github.com/Falcomfr"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "DT Hub",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11, macOS 14, Linux",
+    "url": "https://dthub.app/",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Lindo an emulator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. An emulator runs Android on the PC. Lindo does without Android and opens the game in its own client, which is not Ankama's."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Ankama allow Lindo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, according to the project itself, which writes that it does not officially respect the DOFUS Touch terms of use. Ankama also forbids modified clients."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the alternative to Lindo for multi-account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mirroring: each account runs in the official app, on a phone or in an Android profile, and DT Hub shows them all on the PC, one per window or in tabs."
+      }
+    }
+  ]
+}
+</script>
+<script src="systeme.js"></script>
+</head>
+<body>
+
+<!-- Icons, drawn here rather than fetched: the project promises to send
+     nothing without being asked, and a page that pulls an icon font from a
+     stranger's server breaks that promise for decoration.
+
+     Four of them are the application's own glyphs, copied path for path:
+     stacked windows, the Almanax calendar, the sliders of an account's
+     settings. The rest are drawn in the same hand, one stroke, round ends,
+     on the same fifteen unit grid. -->
+<svg class="jeu-icones" aria-hidden="true" focusable="false"><defs>
+  <g id="i-soleil"><circle cx="7.5" cy="7.5" r="2.7"/><path d="M7.5 1.4V3M7.5 12v1.6M1.4 7.5H3M12 7.5h1.6M3.2 3.2l1.2 1.2M10.6 10.6l1.2 1.2M11.8 3.2l-1.2 1.2M4.4 10.6l-1.2 1.2"/></g>
+  <g id="i-fenetres"><path d="M1.8 2.2h8.4v6.2H1.8ZM4.8 6.6h8.4v6.2H4.8Z"/></g>
+  <g id="i-panneau"><path d="M1.8 5h11.4M1.8 10h11.4"/><circle cx="5" cy="5" r="1.6"/><circle cx="10" cy="10" r="1.6"/></g>
+  <g id="i-guides"><path d="M7.5 4.3C6 3.1 4 2.8 2 3.1v8.6c2-.3 4 0 5.5 1.2 1.5-1.2 3.5-1.5 5.5-1.2V3.1c-2-.3-4 0-5.5 1.2ZM7.5 4.3v8.6"/></g>
+  <g id="i-almanax"><path d="M3 4.5h10v9H3ZM3 7.5h10M6 3v3M10 3v3"/></g>
+  <g id="i-outils"><path d="M9.6 2.1a3.1 3.1 0 0 0-3.3 4.2L2.2 10.4a1.2 1.2 0 0 0 1.7 1.7L8 8a3.1 3.1 0 0 0 4.2-3.3l-1.9 1.9-1.7-.5-.5-1.7Z"/></g>
+  <g id="i-regles"><path d="M7.5 1.8 12.6 3.7v4.1c0 2.9-2.2 4.7-5.1 5.5-2.9-.8-5.1-2.6-5.1-5.5V3.7Z"/><path d="m5.5 7.6 1.6 1.6 3-3.2"/></g>
+  <g id="i-reste"><path d="M7.5 1.9 13 4.7v5.6L7.5 13.1 2 10.3V4.7ZM2 4.7l5.5 2.8L13 4.7M7.5 7.5v5.6"/></g>
+  <g id="i-telecharger"><path d="M7.5 2.2v7.6M4.4 6.9l3.1 3.1 3.1-3.1M2.6 12.8h9.8"/></g>
+  <g id="i-merci"><path d="M7.5 12.8C4 10.4 1.9 8.4 1.9 6.2A2.9 2.9 0 0 1 7.5 4.8 2.9 2.9 0 0 1 13.1 6.2c0 2.2-2.1 4.2-5.6 6.6Z"/></g>
+  <g id="i-gratuit"><path d="M2.3 7.9V2.6h5.3l5.2 5.3-4.9 4.9Z"/><circle cx="4.9" cy="5.1" r=".8"/></g>
+  <g id="i-vous"><path d="M2.2 3.4h10.6v6.8H7.2l-3 2.6v-2.6H2.2Z"/></g>
+  <g id="i-info"><circle cx="7.5" cy="7.5" r="5.7"/><path d="M7.5 6.8v3.6M7.5 4.6v.1"/></g>
+  <g id="i-github"><path d="M7.5 1.2a6.3 6.3 0 0 0-2 12.3c.31.06.43-.14.43-.3v-1.08c-1.75.38-2.12-.84-2.12-.84-.29-.73-.7-.92-.7-.92-.57-.39.04-.38.04-.38.63.04.97.65.97.65.56.97 1.48.69 1.84.53.06-.41.22-.69.4-.85-1.4-.16-2.87-.7-2.87-3.11 0-.69.25-1.25.65-1.69-.07-.16-.28-.81.06-1.68 0 0 .53-.17 1.74.64a6 6 0 0 1 3.16 0c1.2-.81 1.73-.64 1.73-.64.35.87.13 1.52.07 1.68.4.44.65 1 .65 1.69 0 2.42-1.48 2.95-2.88 3.1.23.2.43.58.43 1.17v1.73c0 .17.11.37.43.3A6.3 6.3 0 0 0 7.5 1.2Z" fill="currentColor" stroke="none"/></g>
+  <!-- Discord's own mark, not drawn in our hand: alone it is the only thing
+       that says where the link leads. Scaled from its 24 unit box. -->
+  <g id="i-discord"><path transform="translate(0 1.5) scale(.625)" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" fill="currentColor" stroke="none"/></g>
+</defs></svg>
+
+<div class="barre">
+  <div class="barre-dedans">
+    <a class="marque" href="index.html"><img src="app.png" alt="" width="30" height="30">DT Hub</a>
+    <nav>
+      <a href="index.html">Overview</a>
+      <a href="install.html">Install</a>
+      <a href="dofus-touch-lindo.fr.html">Français</a>
+      <a href="dofus-touch-lindo.es.html">Español</a>
+      <a class="bouton petit" href="https://github.com/Falcomfr/DtHub/releases/latest/download/DtHub.exe" data-mac-href="install.html#mac" data-linux-href="install.html#linux"><svg class="ic"><use href="#i-telecharger"/></svg>Download</a>
+    </nav>
+  </div>
+</div>
+
+<div class="page" id="top">
+
+<header class="hero guide">
+  <h1>Lindo, No-Emu and DOFUS Touch on PC</h1>
+  <p class="accroche">Lindo runs DOFUS Touch on a computer with no Android emulator and no phone. It is an unofficial client: its own project warns that it does not respect the game's terms of use. Here is what that changes, and how to play on PC with the official app.</p>
+</header>
+
+<section>
+  <h2><svg class="ic"><use href="#i-info"/></svg><span>What are Lindo and No-Emu?</span></h2>
+  <p>No-Emu, short for “no emulator”, is an older PC client for DOFUS Touch. <a href="https://github.com/prixe/lindo">Lindo</a> comes from it: an open source program for Windows, Mac and Linux that opens the game directly on the computer, without Android. Ankama neither publishes nor supports it.</p>
+  <p>On its GitHub page, the latest release dates from November 2022 (checked on 9 December 2026). We have not tried it: we cannot say whether it still connects to the game.</p>
+</section>
+
+<section>
+  <h2><svg class="ic"><use href="#i-regles"/></svg><span>Can you get banned for using Lindo?</span></h2>
+  <p>The project says so itself: Lindo does not officially respect the DOFUS Touch terms of use, and you use it at your own risk. Ankama, for its part, lists <a href="https://support.ankama.com/hc/en-us/articles/26840828168209">emulators and modified clients</a> among the practices forbidden on DOFUS Touch.</p>
+  <p>So “no emulator” does not mean “allowed”: playing with the official app matters too. We do not speak for Ankama: when in doubt, its support has the last word.</p>
+</section>
+
+<section>
+  <h2><svg class="ic"><use href="#i-fenetres"/></svg><span>Lindo and DT Hub, side by side</span></h2>
+  <div class="defilant">
+  <table>
+    <thead><tr><th></th><th>Lindo</th><th>DT Hub</th></tr></thead>
+    <tbody>
+      <tr><th>Where the game runs</th><td>On the computer</td><td>On your phone or tablet</td></tr>
+      <tr><th>Official app</th><td>No, an unofficial PC client</td><td>Yes, installed from the Play Store or the App Store</td></tr>
+      <tr><th>Needs a phone</th><td>No</td><td>Yes, Android 11 or later, or an iPhone on Windows</td></tr>
+      <tr><th>Several accounts</th><td>Yes</td><td>One per Android profile, on one or more phones</td></tr>
+      <tr><th>Price</th><td>Free, public code</td><td>Free, public code</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>DT Hub does need a phone, which Lindo does not. In return, the game is neither modified nor replaced: DT Hub shows the phone's screen on the PC and sends the mouse and keyboard back to it. That is <a href="mirroring-dofus-touch.html">mirroring</a>.</p>
+</section>
+
+<section id="faq">
+  <h2><svg class="ic"><use href="#i-info"/></svg><span>Questions</span></h2>
+  <h3>Is Lindo an emulator?</h3>
+  <p>No. An emulator runs Android on the PC. Lindo does without Android and opens the game in its own client, which is not Ankama's.</p>
+  <h3>Does Ankama allow Lindo?</h3>
+  <p>No, according to the project itself, which writes that it does not officially respect the DOFUS Touch terms of use. Ankama also forbids modified clients.</p>
+  <h3>What is the alternative to Lindo for multi-account?</h3>
+  <p>Mirroring: each account runs in the official app, on a phone or in an Android profile, and DT Hub shows them all on the PC, one per window or in tabs.</p>
+</section>
+
+<section>
+  <h2><svg class="ic"><use href="#i-soleil"/></svg><span>Play with the official app</span></h2>
+  <p><a href="dofus-touch-pc-without-emulator.html">DOFUS Touch on PC without an emulator, step by step</a> · <a href="dofus-touch-emulator-ban.html">emulators and the ban risk</a> · <a href="dofus-touch-multi-account-pc.html">multi-account on PC</a></p>
+  <div class="telecharger">
+    <a class="bouton" href="https://github.com/Falcomfr/DtHub/releases/latest/download/DtHub.exe" data-mac-href="install.html#mac" data-mac-texte="Install on Mac" data-linux-href="install.html#linux" data-linux-texte="Install on Linux"><svg class="ic"><use href="#i-telecharger"/></svg>Download DtHub.exe</a>
+  </div>
+</section>
+
+<footer>
+  <div class="liens">
+    <span>Guides:</span>
+    <a href="mirroring-dofus-touch.html">Mirroring</a>
+    <a href="dofus-touch-pc-without-emulator.html">Without an emulator</a>
+    <a href="dofus-touch-emulator-ban.html">Emulators and bans</a>
+    <a href="bluestacks-alternative-dofus-touch.html">BlueStacks alternative</a>
+    <a href="dofus-touch-multi-account-pc.html">Multi-account on PC</a>
+    <a href="download-dofus-touch-pc.html">Download for PC</a>
+    <a href="dofus-touch-mouse-keyboard.html">Mouse and keyboard</a>
+    <a href="dofus-touch-lindo.html">Lindo and No-Emu</a>
+    <a href="dofus-touch-linux.html">Linux</a>
+  </div>
+  <div class="liens">
+    <a href="https://github.com/Falcomfr/DtHub">Source code</a>
+    <a href="https://github.com/Falcomfr/DtHub/releases">Releases</a>
+    <a href="https://github.com/Falcomfr/DtHub/blob/main/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/Falcomfr/DtHub/issues">Report a defect</a>
+  </div>
+  <p>
+    Released under the <a href="https://github.com/Falcomfr/DtHub/blob/main/LICENSE">MIT licence</a>.
+    The quest titles in <code>quest-successes.json</code> remain the property of
+    papycha.fr.
+  </p>
+  <p>
+    DT Hub is also written DTHub.
+    <strong>Not affiliated with Ankama.</strong> DOFUS and DOFUS Touch are
+    trademarks of Ankama. This project is not affiliated with, endorsed by or
+    supported by Ankama.
+  </p>
+</footer>
+
+</div>
+</body>
+</html>

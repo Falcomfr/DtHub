@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOFUS Touch con ratón y teclado: PC, tableta y atajos</title>
+<meta name="description" content="Jugar a DOFUS Touch con ratón y teclado, en PC o conectados a la tableta. Los atajos de teclado de DT Hub, y qué hacer si nada responde.">
+<link rel="icon" href="app.png">
+<link rel="stylesheet" href="style.css">
+
+<link rel="canonical" href="https://dthub.app/dofus-touch-raton-teclado.es.html">
+<link rel="alternate" hreflang="en" href="https://dthub.app/dofus-touch-mouse-keyboard.html">
+<link rel="alternate" hreflang="fr" href="https://dthub.app/dofus-touch-souris-clavier.fr.html">
+<link rel="alternate" hreflang="es" href="https://dthub.app/dofus-touch-raton-teclado.es.html">
+<link rel="alternate" hreflang="x-default" href="https://dthub.app/dofus-touch-mouse-keyboard.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DT Hub">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://dthub.app/dofus-touch-raton-teclado.es.html">
+<meta property="og:title" content="DOFUS Touch con ratón y teclado: PC, tableta y atajos">
+<meta property="og:description" content="Jugar a DOFUS Touch con ratón y teclado, en PC o conectados a la tableta. Los atajos de teclado de DT Hub, y qué hacer si nada responde.">
+<meta property="og:image" content="https://dthub.app/screenshots/cadre-a-onglets.es.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "DOFUS Touch con ratón y teclado: PC, tableta y atajos",
+  "description": "Jugar a DOFUS Touch con ratón y teclado, en PC o conectados a la tableta. Los atajos de teclado de DT Hub, y qué hacer si nada responde.",
+  "inLanguage": "es",
+  "url": "https://dthub.app/dofus-touch-raton-teclado.es.html",
+  "image": "https://dthub.app/screenshots/cadre-a-onglets.es.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Falcom",
+    "url": "https://github.com/Falcomfr"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "DT Hub",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11, macOS 14, Linux",
+    "url": "https://dthub.app/index.es.html",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Se puede jugar a DOFUS Touch con ratón en una tableta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Una tableta Android o un iPad admite un ratón Bluetooth, y un clic equivale a un toque. Para una pantalla más grande, DT Hub muestra la tableta en el PC."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se pueden lanzar los hechizos con el teclado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DT Hub no añade atajos de hechizos: sus teclas ordenan las ventanas, cambian de cuenta y abren las guías. Los hechizos se lanzan con el ratón, como con el dedo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Está permitida una macro o un autoclicker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No: la automatización es una de las prácticas que Ankama prohíbe. DT Hub no incluye ninguna: un gesto es una acción, en una cuenta."
+      }
+    }
+  ]
+}
+</script>
+<script src="systeme.js"></script>
+</head>
+<body>
+
+<!-- Icons, drawn here rather than fetched: the project promises to send
+     nothing without being asked, and a page that pulls an icon font from a
+     stranger's server breaks that promise for decoration.
+
+     Four of them are the application's own glyphs, copied path for path:
+     stacked windows, the Almanax calendar, the sliders of an account's
+     settings. The rest are drawn in the same hand, one stroke, round ends,
+     on the same fifteen unit grid. -->
+<svg class="jeu-icones" aria-hidden="true" focusable="false"><defs>
+  <g id="i-soleil"><circle cx="7.5" cy="7.5" r="2.7"/><path d="M7.5 1.4V3M7.5 12v1.6M1.4 7.5H3M12 7.5h1.6M3.2 3.2l1.2 1.2M10.6 10.6l1.2 1.2M11.8 3.2l-1.2 1.2M4.4 10.6l-1.2 1.2"/></g>
+  <g id="i-fenetres"><path d="M1.8 2.2h8.4v6.2H1.8ZM4.8 6.6h8.4v6.2H4.8Z"/></g>
+  <g id="i-panneau"><path d="M1.8 5h11.4M1.8 10h11.4"/><circle cx="5" cy="5" r="1.6"/><circle cx="10" cy="10" r="1.6"/></g>
+  <g id="i-guides"><path d="M7.5 4.3C6 3.1 4 2.8 2 3.1v8.6c2-.3 4 0 5.5 1.2 1.5-1.2 3.5-1.5 5.5-1.2V3.1c-2-.3-4 0-5.5 1.2ZM7.5 4.3v8.6"/></g>
+  <g id="i-almanax"><path d="M3 4.5h10v9H3ZM3 7.5h10M6 3v3M10 3v3"/></g>
+  <g id="i-outils"><path d="M9.6 2.1a3.1 3.1 0 0 0-3.3 4.2L2.2 10.4a1.2 1.2 0 0 0 1.7 1.7L8 8a3.1 3.1 0 0 0 4.2-3.3l-1.9 1.9-1.7-.5-.5-1.7Z"/></g>
+  <g id="i-regles"><path d="M7.5 1.8 12.6 3.7v4.1c0 2.9-2.2 4.7-5.1 5.5-2.9-.8-5.1-2.6-5.1-5.5V3.7Z"/><path d="m5.5 7.6 1.6 1.6 3-3.2"/></g>
+  <g id="i-reste"><path d="M7.5 1.9 13 4.7v5.6L7.5 13.1 2 10.3V4.7ZM2 4.7l5.5 2.8L13 4.7M7.5 7.5v5.6"/></g>
+  <g id="i-telecharger"><path d="M7.5 2.2v7.6M4.4 6.9l3.1 3.1 3.1-3.1M2.6 12.8h9.8"/></g>
+  <g id="i-merci"><path d="M7.5 12.8C4 10.4 1.9 8.4 1.9 6.2A2.9 2.9 0 0 1 7.5 4.8 2.9 2.9 0 0 1 13.1 6.2c0 2.2-2.1 4.2-5.6 6.6Z"/></g>
+  <g id="i-gratuit"><path d="M2.3 7.9V2.6h5.3l5.2 5.3-4.9 4.9Z"/><circle cx="4.9" cy="5.1" r=".8"/></g>
+  <g id="i-vous"><path d="M2.2 3.4h10.6v6.8H7.2l-3 2.6v-2.6H2.2Z"/></g>
+  <g id="i-info"><circle cx="7.5" cy="7.5" r="5.7"/><path d="M7.5 6.8v3.6M7.5 4.6v.1"/></g>
+  <g id="i-github"><path d="M7.5 1.2a6.3 6.3 0 0 0-2 12.3c.31.06.43-.14.43-.3v-1.08c-1.75.38-2.12-.84-2.12-.84-.29-.73-.7-.92-.7-.92-.57-.39.04-.38.04-.38.63.04.97.65.97.65.56.97 1.48.69 1.84.53.06-.41.22-.69.4-.85-1.4-.16-2.87-.7-2.87-3.11 0-.69.25-1.25.65-1.69-.07-.16-.28-.81.06-1.68 0 0 .53-.17 1.74.64a6 6 0 0 1 3.16 0c1.2-.81 1.73-.64 1.73-.64.35.87.13 1.52.07 1.68.4.44.65 1 .65 1.69 0 2.42-1.48 2.95-2.88 3.1.23.2.43.58.43 1.17v1.73c0 .17.11.37.43.3A6.3 6.3 0 0 0 7.5 1.2Z" fill="currentColor" stroke="none"/></g>
+  <!-- Discord's own mark, not drawn in our hand: alone it is the only thing
+       that says where the link leads. Scaled from its 24 unit box. -->
+  <g id="i-discord"><path transform="translate(0 1.5) scale(.625)" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" fill="currentColor" stroke="none"/></g>
+</defs></svg>
+
+<div class="barre">
+  <div class="barre-dedans">
+    <a class="marque" href="index.es.html"><img src="app.png" alt="" width="30" height="30">DT Hub</a>
+    <nav>
+      <a href="index.es.html">Presentación</a>
+      <a href="install.es.html">Instalación</a>
+      <a href="dofus-touch-mouse-keyboard.html">English</a>
+      <a href="dofus-touch-souris-clavier.fr.html">Français</a>
+      <a class="bouton petit" href="https://github.com/Falcomfr/DtHub/releases/latest/download/DtHub.exe" data-mac-href="install.es.html#mac" data-linux-href="install.es.html#linux"><svg class="ic"><use href="#i-telecharger"/></svg>Descargar</a>
+    </nav>
+  </div>
+</div>
+
+<div class="page" id="top">
+
+<header class="hero guide">
+  <h1>Jugar a DOFUS Touch con ratón y teclado</h1>
+  <p class="accroche">Hay dos formas de jugar a DOFUS Touch con ratón y teclado: conectarlos directamente al teléfono o a la tableta, o mostrar la pantalla del teléfono en un PC y jugar desde el ordenador. En los dos casos, el juego sigue siendo la aplicación oficial.</p>
+</header>
+
+<section>
+  <h2><svg class="ic"><use href="#i-vous"/></svg><span>Un ratón en el teléfono o la tableta</span></h2>
+  <p>Android admite un ratón y un teclado Bluetooth, o USB con un adaptador: aparece un puntero, y un clic equivale a un toque. Un iPad también admite un ratón. Es lo más sencillo para una sola cuenta, pero sigues en la pantalla pequeña, y hay que repetirlo con cada aparato.</p>
+</section>
+
+<section>
+  <h2><svg class="ic"><use href="#i-panneau"/></svg><span>El ratón y el teclado del PC, con DT Hub</span></h2>
+  <p>DT Hub abre la pantalla del teléfono en una ventana del ordenador. Tus clics y tus teclas se envían al teléfono, que los recibe como toques en su pantalla. Escribes en el chat con el teclado, y el portapapeles funciona en los dos sentidos.</p>
+  <p>Un solo ratón y un solo teclado sirven para todas las cuentas: la ventana activa recibe tus gestos, y solo ella. DT Hub nunca repite una acción en varias cuentas.</p>
+</section>
+
+<section>
+  <h2><svg class="ic"><use href="#i-outils"/></svg><span>Los atajos de teclado de DT Hub</span></h2>
+  <div class="defilant">
+  <table>
+    <thead><tr><th>Atajo</th><th>Efecto</th></tr></thead>
+    <tbody>
+      <tr><th><code>F1</code> a <code>F8</code></th><td>La cuenta de esa línea de la lista</td></tr>
+      <tr><th><code>Ctrl+Tab</code></th><td>La cuenta siguiente</td></tr>
+      <tr><th><code>Ctrl+Mayús+Tab</code></th><td>La cuenta anterior</td></tr>
+      <tr><th><code>Ctrl+T</code></th><td>Las ventanas lado a lado</td></tr>
+      <tr><th><code>Ctrl+G</code></th><td>Tres o cuatro ventanas en cuadrícula</td></tr>
+      <tr><th><code>Ctrl+1</code> a <code>Ctrl+4</code></th><td>Cuatro tamaños de ventana</td></tr>
+      <tr><th><code>Ctrl+5</code></th><td>Pantalla completa, se sale con <code>Esc</code></td></tr>
+      <tr><th><code>Ctrl+R</code></th><td>Cada ventana en su sitio</td></tr>
+      <tr><th><code>Ctrl+Q</code></th><td>Las guías de misiones</td></tr>
+      <tr><th><code>Ctrl+M</code></th><td>El Almanax</td></tr>
+      <tr><th><code>Ctrl+P</code></th><td>El panel</td></tr>
+      <tr><th><code>Ctrl+E</code></th><td>Volver a apagar la pantalla del teléfono</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Solo funcionan cuando una ventana de DT Hub tiene el foco, y se cambian en el panel. Ordenan ventanas y abren guías: ninguno juega por ti, y no hay macros. En Linux no existen los atajos globales.</p>
+</section>
+
+<section>
+  <h2><svg class="ic"><use href="#i-regles"/></svg><span>¿El ratón o el teclado no hacen nada?</span></h2>
+  <p>En algunos teléfonos, entre ellos los Xiaomi, la imagen se ve pero los clics no tienen efecto hasta activar un segundo ajuste: «Depuración USB (ajustes de seguridad)», en las opciones de desarrollador. Los ajustes de cada marca están en <a href="install.es.html#telephone">la guía de instalación</a>.</p>
+</section>
+
+<section id="faq">
+  <h2><svg class="ic"><use href="#i-info"/></svg><span>Preguntas frecuentes</span></h2>
+  <h3>¿Se puede jugar a DOFUS Touch con ratón en una tableta?</h3>
+  <p>Sí. Una tableta Android o un iPad admite un ratón Bluetooth, y un clic equivale a un toque. Para una pantalla más grande, DT Hub muestra la tableta en el PC.</p>
+  <h3>¿Se pueden lanzar los hechizos con el teclado?</h3>
+  <p>DT Hub no añade atajos de hechizos: sus teclas ordenan las ventanas, cambian de cuenta y abren las guías. Los hechizos se lanzan con el ratón, como con el dedo.</p>
+  <h3>¿Está permitida una macro o un autoclicker?</h3>
+  <p>No: la automatización es una de las prácticas que Ankama prohíbe. DT Hub no incluye ninguna: un gesto es una acción, en una cuenta.</p>
+</section>
+
+<section>
+  <h2><svg class="ic"><use href="#i-soleil"/></svg><span>Jugar desde el PC</span></h2>
+  <p><a href="dofus-touch-pc-sin-emulador.es.html">DOFUS Touch en PC, paso a paso</a> · <a href="dofus-touch-multicuenta-pc.es.html">varias cuentas</a> · <a href="dofus-touch-iphone.es.html">con un iPhone o un iPad</a></p>
+  <div class="telecharger">
+    <a class="bouton" href="https://github.com/Falcomfr/DtHub/releases/latest/download/DtHub.exe" data-mac-href="install.es.html#mac" data-mac-texte="Instalar en Mac" data-linux-href="install.es.html#linux" data-linux-texte="Instalar en Linux"><svg class="ic"><use href="#i-telecharger"/></svg>Descargar DtHub.exe</a>
+  </div>
+</section>
+
+<footer>
+  <div class="liens">
+    <span>Guías:</span>
+    <a href="mirroring-dofus-touch.es.html">Mirroring</a>
+    <a href="dofus-touch-pc-sin-emulador.es.html">Sin emulador</a>
+    <a href="dofus-touch-emulador-baneo.es.html">Emuladores y baneo</a>
+    <a href="alternativa-bluestacks-dofus-touch.es.html">Alternativa a BlueStacks</a>
+    <a href="dofus-touch-multicuenta-pc.es.html">Multicuenta en PC</a>
+    <a href="descargar-dofus-touch-pc.es.html">Descargar para PC</a>
+    <a href="dofus-touch-raton-teclado.es.html">Ratón y teclado</a>
+    <a href="dofus-touch-lindo.es.html">Lindo y No-Emu</a>
+    <a href="dofus-touch-linux.es.html">Linux</a>
+  </div>
+  <div class="liens">
+    <a href="https://github.com/Falcomfr/DtHub">Código fuente</a>
+    <a href="https://github.com/Falcomfr/DtHub/releases">Versiones</a>
+    <a href="https://github.com/Falcomfr/DtHub/blob/main/CHANGELOG.es.md">Cambios</a>
+    <a href="https://github.com/Falcomfr/DtHub/issues">Reportar un fallo</a>
+  </div>
+  <p>
+    Publicado con <a href="https://github.com/Falcomfr/DtHub/blob/main/LICENSE">licencia MIT</a>.
+    Los títulos de misiones del archivo <code>quest-successes.json</code> siguen
+    siendo propiedad de papycha.fr.
+  </p>
+  <p>
+    DT Hub también se escribe DTHub.
+    <strong>Sin relación con Ankama.</strong> DOFUS y DOFUS Touch son marcas de
+    Ankama. Este proyecto no está afiliado, aprobado ni respaldado por Ankama.
+  </p>
+</footer>
+
+</div>
+</body>
+</html>
