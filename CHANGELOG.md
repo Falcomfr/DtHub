@@ -17,6 +17,12 @@ French or Spanish, and the French one is what the Discord channel receives. The
 Keep each entry to one short line saying what the player gets; the why
 belongs in the commits and in `docs/DECISIONS.md`.
 
+## [Unreleased]
+
+### Fixed
+
+- The "Waiting for the phone" window no longer covers the game for a Wi-Fi hiccup of a few seconds; it now shows after about six seconds without an answer, and the log says when.
+
 ## [0.15.8] - 2026-12-08
 
 ### Changed

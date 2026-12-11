@@ -3101,6 +3101,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
                          s.IsAlive && string.Equals(Routable(s.Target), serial, StringComparison.Ordinal)))
             {
                 LogLinkLost(serial, (int)PingSpikes.LinkLostAfter.TotalSeconds, session.Target.DisplayName);
+                _ = _silentSince.Remove(session.Target.Key);
                 ScrcpySessionManager.EndLostLink(session);
             }
         }
@@ -5291,14 +5292,38 @@ public sealed partial class GameLauncher : IAsyncDisposable
 
         foreach (var session in _sessions.ActiveSessions.Where(s => s.IsAlive))
         {
-            if (_pings.TryGetValue(Routable(session.Target), out var pings) && pings.Silent(now))
+            var serial = Routable(session.Target);
+            var key = session.Target.Key;
+
+            if (_pings.TryGetValue(serial, out var pings) && pings.Silent)
             {
-                _ = keys.Add(session.Target.Key);
+                _ = keys.Add(key);
+
+                if (_silentSince.TryAdd(key, now))
+                {
+                    LogPhoneSilent(serial, session.Target.DisplayName);
+                }
             }
+            else if (_silentSince.Remove(key, out var since))
+            {
+                LogPhoneAnswersAgain(serial, session.Target.DisplayName, (int)(now - since).TotalSeconds);
+            }
+        }
+
+        // A window gone meanwhile has its own lines in the log.
+        foreach (var gone in _silentSince.Keys.Where(k => !_sessions.ActiveSessions.Any(s => s.IsAlive && s.Target.Key == k)).ToList())
+        {
+            _ = _silentSince.Remove(gone);
         }
 
         return keys;
     }
+
+    /// <summary>
+    /// Since when each account waits behind lost pings. For the log: the
+    /// waiting window came and went without a trace (player, 2026-12-08).
+    /// </summary>
+    private readonly Dictionary<string, DateTimeOffset> _silentSince = new(StringComparer.Ordinal);
 
     /// <summary>Where each free window stood when its link dropped, by account.</summary>
     private readonly ConcurrentDictionary<string, StoredWindowRect> _lostRects = new(StringComparer.Ordinal);
@@ -7824,6 +7849,16 @@ public sealed partial class GameLauncher : IAsyncDisposable
         Level = LogLevel.Warning,
         Message = "{serial} ne répond plus au ping depuis {seconds} s : liaison perdue, fenêtre de {instance} fermée pour être rouverte.")]
     private partial void LogLinkLost(string serial, int seconds, string instance);
+
+    [LoggerMessage(
+        Level = LogLevel.Information,
+        Message = "{serial} ne répond plus au ping : {instance} passe en attente du téléphone.")]
+    private partial void LogPhoneSilent(string serial, string instance);
+
+    [LoggerMessage(
+        Level = LogLevel.Information,
+        Message = "{serial} : {instance} n'attend plus le téléphone, après {seconds} s.")]
+    private partial void LogPhoneAnswersAgain(string serial, string instance, int seconds);
 
     [LoggerMessage(
         Level = LogLevel.Information,

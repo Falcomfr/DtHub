@@ -77,18 +77,41 @@ public class PingSpikesTests
     }
 
     [Fact]
-    public void Trois_secondes_sans_reponse_rendent_la_liaison_muette()
+    public void Cinq_pings_perdus_de_suite_rendent_la_liaison_muette()
     {
-        // Shown at once as waiting for the phone, without closing the window:
-        // a Wi-Fi hiccup comes back within a few seconds.
+        // Shown as waiting for the phone, without closing the window, and
+        // taken down at the first answer.
+        var spikes = new PingSpikes();
+
+        spikes.Add(Debut, 3);
+
+        for (var s = 2; s <= 6; s++)
+        {
+            Assert.False(spikes.Silent);
+            spikes.Add(Debut.AddSeconds(s), null);
+        }
+
+        Assert.True(spikes.Silent);
+        Assert.False(spikes.LinkLost(Debut.AddSeconds(6)));
+
+        spikes.Add(Debut.AddSeconds(7), 3);
+
+        Assert.False(spikes.Silent);
+    }
+
+    [Fact]
+    public void Deux_pings_perdus_de_suite_ne_cachent_pas_le_jeu()
+    {
+        // Low quality watches once a second: two lost pings were enough to
+        // reach three seconds, and the game hid behind "the Wi-Fi link is
+        // cut" on a link that held (player's log, 2026-12-11).
         var spikes = new PingSpikes();
 
         spikes.Add(Debut, 3);
         spikes.Add(Debut.AddSeconds(2), null);
+        spikes.Add(Debut.AddSeconds(3), null);
 
-        Assert.False(spikes.Silent(Debut.AddSeconds(2)));
-        Assert.True(spikes.Silent(Debut.AddSeconds(3)));
-        Assert.False(spikes.LinkLost(Debut.AddSeconds(3)));
+        Assert.False(spikes.Silent);
     }
 
     [Fact]
@@ -101,7 +124,7 @@ public class PingSpikesTests
 
         spikes.Add(Debut, 3);
 
-        Assert.False(spikes.Silent(Debut.AddSeconds(3)));
+        Assert.False(spikes.Silent);
         Assert.False(spikes.LinkLost(Debut.AddSeconds(20)));
     }
 

@@ -10,6 +10,12 @@ Los apartados siguen los del inglés: `### Añadido`, `### Cambiado`,
 Cada entrada cabe en una línea corta que dice lo que gana el jugador; el
 porqué queda en los commits y en `docs/DECISIONS.md`.
 
+## [Unreleased]
+
+### Corregido
+
+- La ventana «Esperando al teléfono» ya no tapa el juego por un tropiezo del Wi-Fi de unos segundos; ahora aparece tras unos seis segundos sin respuesta, y el registro anota cuándo.
+
 ## [0.15.8] - 2026-12-08
 
 ### Cambiado

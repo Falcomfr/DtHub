@@ -46,37 +46,45 @@ public sealed class PingSpikes
 
     private DateTimeOffset? _lastAnswer;
 
-    private DateTimeOffset? _lastLoss;
+    /// <summary>Pings lost since the last answer.</summary>
+    private int _lostInARow;
 
     /// <summary>
     /// True once the phone answered and then stayed silent for
     /// <see cref="LinkLostAfter" />. Never for one that never answered: a
     /// network that drops pings must not close a window that works.
     /// </summary>
-    public bool LinkLost(DateTimeOffset now) => SilentFor(now, LinkLostAfter);
-
-    /// <summary>
-    /// Silence after which the window shows the player it waits for the
-    /// phone, before the link counts as lost: a hiccup comes back within it.
-    /// </summary>
-    public static readonly TimeSpan SilentAfter = TimeSpan.FromSeconds(3);
-
-    /// <summary>
-    /// True once the phone answered and then stayed silent for
-    /// <see cref="SilentAfter" />.
-    /// </summary>
-    public bool Silent(DateTimeOffset now) => SilentFor(now, SilentAfter);
-
-    private bool SilentFor(DateTimeOffset now, TimeSpan span)
+    public bool LinkLost(DateTimeOffset now)
     {
         lock (_gate)
         {
-            // A lost ping, not just time: the pings leave from the UI
-            // thread, and one busy 2 s sent none (player, 2026-12-08).
-            return _lastAnswer is { } last
-                && _lastLoss is { } loss
-                && loss > last
-                && now - last >= span;
+            return Silent && now - _lastAnswer >= LinkLostAfter;
+        }
+    }
+
+    /// <summary>
+    /// Pings lost in a row, about six seconds, after which the window shows
+    /// the player it waits for the phone, before the link counts as lost.
+    ///
+    /// **Counted, not timed.** The pings leave from the UI thread: one busy
+    /// 2 s sent none (player, 2026-12-08), and at one look a second three
+    /// seconds were only two lost pings, a hiccup the game rides out
+    /// (same player, 2026-12-11).
+    /// </summary>
+    private const int SilentAfterLost = 5;
+
+    /// <summary>
+    /// True once the phone answered and then lost
+    /// <see cref="SilentAfterLost" /> pings in a row.
+    /// </summary>
+    public bool Silent
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _lastAnswer is not null && _lostInARow >= SilentAfterLost;
+            }
         }
     }
 
@@ -102,10 +110,12 @@ public sealed class PingSpikes
         {
             if (milliseconds is null)
             {
-                _lastLoss = at;
+                _lostInARow++;
             }
             else
             {
+                _lostInARow = 0;
+
                 // Pings answer out of order: a late one must not set it back.
                 if (_lastAnswer is null || at > _lastAnswer)
                 {

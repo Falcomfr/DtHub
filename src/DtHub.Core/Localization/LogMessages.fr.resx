@@ -322,6 +322,12 @@
   <data name="{Count} commande(s) adb restée(s) d'une exécution précédente arrêtée(s)." xml:space="preserve">
     <value>{Count} commande(s) adb restée(s) d'une exécution précédente arrêtée(s).</value>
   </data>
+  <data name="{serial} ne répond plus au ping : {instance} passe en attente du téléphone." xml:space="preserve">
+    <value>{serial} ne répond plus au ping : {instance} passe en attente du téléphone.</value>
+  </data>
+  <data name="{serial} : {instance} n'attend plus le téléphone, après {seconds} s." xml:space="preserve">
+    <value>{serial} : {instance} n'attend plus le téléphone, après {seconds} s.</value>
+  </data>
   <data name="{serial} ne répond plus au ping depuis {seconds} s : liaison perdue, fenêtre de {instance} fermée pour être rouverte." xml:space="preserve">
     <value>{serial} ne répond plus au ping depuis {seconds} s : liaison perdue, fenêtre de {instance} fermée pour être rouverte.</value>
   </data>
