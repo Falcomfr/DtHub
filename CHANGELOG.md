@@ -17,6 +17,12 @@ French or Spanish, and the French one is what the Discord channel receives. The
 Keep each entry to one short line saying what the player gets; the why
 belongs in the commits and in `docs/DECISIONS.md`.
 
+## [0.15.10] - 2026-12-13
+
+### Fixed
+
+- A copy of DOFUS Touch uninstalled from the phone, or an app added with "+" then uninstalled, no longer stays in the list, where opening it showed a black window.
+
 ## [0.15.9] - 2026-12-11
 
 ### Fixed

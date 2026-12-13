@@ -11,6 +11,12 @@ Les rubriques suivent celles de l'anglais : `### Ajouté`, `### Modifié`,
 Une entrée tient en une ligne courte qui dit ce que le joueur y gagne ; le
 pourquoi reste dans les commits et dans `docs/DECISIONS.md`.
 
+## [0.15.10] - 2026-12-13
+
+### Corrigé
+
+- Une copie de DOFUS Touch désinstallée du téléphone, ou une appli ajoutée par « + » puis désinstallée, ne reste plus dans la liste, où la lancer ouvrait une page noire.
+
 ## [0.15.9] - 2026-12-11
 
 ### Corrigé
