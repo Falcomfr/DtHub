@@ -1425,8 +1425,22 @@ public sealed partial class GameLauncher : IAsyncDisposable
             .ForgetMissingProfilesAsync(
                 _instances.ScannedProfiles,
                 _instances.ProfilesWithoutGame,
+                _instances.GamesByProfile,
                 cancellationToken)
             .ConfigureAwait(false);
+
+        // An application shown by request and uninstalled since leaves the
+        // choice as if unticked. Read afresh: a "+" made during the sweep stays.
+        foreach (var device in _instances.MissingShownApps.GroupBy(a => a.DeviceId, StringComparer.Ordinal))
+        {
+            var current = await _settings.GetShownAppsAsync(cancellationToken).ConfigureAwait(false);
+
+            if (await _settings.SetShownAppsAsync(device.Key, [.. current.Except(device)], cancellationToken)
+                    .ConfigureAwait(false))
+            {
+                forgotten += device.Count();
+            }
+        }
 
         if (forgotten > 0)
         {

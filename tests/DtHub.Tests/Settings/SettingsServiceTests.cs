@@ -1663,13 +1663,45 @@ public sealed class SettingsServiceTests : IDisposable
             {
                 ["MATERIEL123"] = [999],
             },
-            CancellationToken.None);
+            cancellationToken: CancellationToken.None);
 
         Assert.Equal(1, oubliees);
 
         var merged = await _service.MergeInstancesAsync([Instance(0)], CancellationToken.None);
 
         Assert.Equal([0], merged.Select(i => i.UserId));
+    }
+
+    /// <summary>
+    /// A copy of the game uninstalled from a profile that keeps another one
+    /// stayed listed, and launching it opened a black window (Discord,
+    /// 13/12/2026). The profile still had the game, so the rule above missed it.
+    /// </summary>
+    [Fact]
+    public async Task Une_copie_desinstallee_d_un_profil_qui_garde_le_jeu_est_oubliee()
+    {
+        var clone = Instance(999) with { PackageName = "com.ankama.dofustouch.clone2" };
+        await _service.SetShownAppsAsync("MATERIEL123", [Player], CancellationToken.None);
+        await _service.MergeInstancesAsync([Instance(0), Instance(999), clone, PlayerInstance()], CancellationToken.None);
+
+        var oubliees = await _service.ForgetMissingProfilesAsync(
+            new Dictionary<string, IReadOnlyList<int>>(StringComparer.Ordinal)
+            {
+                ["MATERIEL123"] = [0, 999],
+            },
+            gamesByProfile: new Dictionary<string, IReadOnlyDictionary<int, IReadOnlyList<string>>>(StringComparer.Ordinal)
+            {
+                // Profile 0 did not answer: its account stays.
+                ["MATERIEL123"] = new Dictionary<int, IReadOnlyList<string>> { [999] = [DofusPackages.DofusTouch] },
+            },
+            cancellationToken: CancellationToken.None);
+
+        Assert.Equal(1, oubliees);
+
+        var merged = await _service.MergeInstancesAsync([], CancellationToken.None);
+
+        Assert.DoesNotContain(merged, i => i.PackageName == clone.PackageName);
+        Assert.Equal(3, merged.Count);
     }
 
     private static readonly ShownApp Player = new("MATERIEL123", 999, "com.aimp.player", "AIMP");
@@ -1724,7 +1756,7 @@ public sealed class SettingsServiceTests : IDisposable
             {
                 ["MATERIEL123"] = [999],
             },
-            CancellationToken.None);
+            cancellationToken: CancellationToken.None);
 
         Assert.Equal(1, oubliees);
 
@@ -1789,7 +1821,7 @@ public sealed class SettingsServiceTests : IDisposable
             {
                 ["MATERIEL123"] = [],
             },
-            CancellationToken.None);
+            cancellationToken: CancellationToken.None);
 
         Assert.Equal(0, oubliees);
     }

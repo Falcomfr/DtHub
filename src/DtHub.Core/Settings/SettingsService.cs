@@ -1206,10 +1206,15 @@ public sealed class SettingsService : IDisposable
     /// identifier. Only those count: a profile that failed to respond
     /// does not appear here, and its silence proves nothing.
     /// </param>
+    /// <param name="gamesByProfile">
+    /// The game's packages in each profile that answered, by device then
+    /// profile: a copy missing from its profile's list was uninstalled.
+    /// </param>
     /// <returns>The number of instances forgotten.</returns>
     public async Task<int> ForgetMissingProfilesAsync(
         IReadOnlyDictionary<string, IReadOnlyList<int>> profiles,
         IReadOnlyDictionary<string, IReadOnlyList<int>>? withoutGame = null,
+        IReadOnlyDictionary<string, IReadOnlyDictionary<int, IReadOnlyList<string>>>? gamesByProfile = null,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(profiles);
@@ -1233,18 +1238,32 @@ public sealed class SettingsService : IDisposable
             .Select(i => i.Key)
             .ToHashSet(StringComparer.Ordinal);
 
+        // An application shown by request says nothing about the game:
+        // it lives on its profile whether the game is there or not,
+        // and leaves when unticked or uninstalled (GameLauncher).
+        var shown = settings.ShownApps.Select(a => a.Key).ToHashSet(StringComparer.Ordinal);
+
         if (withoutGame is not null)
         {
-            // An application shown by request says nothing about the game:
-            // it lives on its profile whether the game is there or not,
-            // and leaves only when it is unticked.
-            var shown = settings.ShownApps.Select(a => a.Key).ToHashSet(StringComparer.Ordinal);
-
             foreach (var instance in settings.Instances.Where(
                 i => i.Platform == DevicePlatform.Android && !shown.Contains(i.Key)))
             {
                 if (withoutGame.TryGetValue(instance.DeviceId, out var empty)
                     && empty.Contains(instance.UserId))
+                {
+                    _ = gone.Add(instance.Key);
+                }
+            }
+        }
+
+        if (gamesByProfile is not null)
+        {
+            foreach (var instance in settings.Instances.Where(
+                i => i.Platform == DevicePlatform.Android && !shown.Contains(i.Key)))
+            {
+                if (gamesByProfile.TryGetValue(instance.DeviceId, out var byProfile)
+                    && byProfile.TryGetValue(instance.UserId, out var games)
+                    && !games.Contains(instance.PackageName, StringComparer.Ordinal))
                 {
                     _ = gone.Add(instance.Key);
                 }

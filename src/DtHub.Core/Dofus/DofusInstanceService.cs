@@ -105,6 +105,24 @@ public sealed class DofusInstanceService
     private readonly Dictionary<string, IReadOnlyList<int>> _without = new(StringComparer.Ordinal);
 
     /// <summary>
+    /// The game's packages in each profile that answered, by device then
+    /// profile. A copy missing here while its profile keeps another one was
+    /// uninstalled: <see cref="ProfilesWithoutGame" /> only sees a profile
+    /// left with none.
+    /// </summary>
+    public IReadOnlyDictionary<string, IReadOnlyDictionary<int, IReadOnlyList<string>>> GamesByProfile => _games;
+
+    private readonly Dictionary<string, IReadOnlyDictionary<int, IReadOnlyList<string>>> _games = new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// Applications shown by request that their profile answered it no
+    /// longer has: uninstalled, so their row must go.
+    /// </summary>
+    public IReadOnlyList<ShownApp> MissingShownApps => _missingShown;
+
+    private readonly List<ShownApp> _missingShown = [];
+
+    /// <summary>
     /// The devices one of whose profiles could not be asked, or was stopped
     /// or paused: finding no account on them does not say the game is
     /// missing. It may sit in that profile, a locked Secure Folder for one,
@@ -128,6 +146,8 @@ public sealed class DofusInstanceService
         _warnings.Clear();
         _profiles.Clear();
         _without.Clear();
+        _games.Clear();
+        _missingShown.Clear();
         _unread.Clear();
 
         foreach (var device in devices.Where(d => d.IsConnected))
@@ -173,6 +193,7 @@ public sealed class DofusInstanceService
         }
 
         List<int> sansJeu = [];
+        Dictionary<int, IReadOnlyList<string>> games = [];
         (int UserId, string Text)? secureFolder = null;
 
         foreach (var user in users)
@@ -194,6 +215,11 @@ public sealed class DofusInstanceService
             if (packages is { Count: 0 } && user is { IsRunning: true, IsPaused: false })
             {
                 sansJeu.Add(user.Id);
+            }
+
+            if (packages is not null && user is { IsRunning: true, IsPaused: false })
+            {
+                games[user.Id] = packages;
             }
 
             if (packages is null || user is not { IsRunning: true, IsPaused: false })
@@ -242,6 +268,8 @@ public sealed class DofusInstanceService
             _without[device.Id] = sansJeu;
         }
 
+        _games[device.Id] = games;
+
         // A second account already found means the player went around a
         // Secure Folder never opened here: its old copy is no longer news.
         if (secureFolder is { } folder
@@ -287,6 +315,12 @@ public sealed class DofusInstanceService
             is not { } installed)
         {
             return [];
+        }
+
+        // Same guard as the game: a stopped or paused profile proves nothing.
+        if (user is { IsRunning: true, IsPaused: false })
+        {
+            _missingShown.AddRange(wanted.Where(a => !installed.Contains(a.PackageName, StringComparer.Ordinal)));
         }
 
         List<DofusInstance> found = [];

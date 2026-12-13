@@ -207,6 +207,36 @@ public class DofusInstanceServiceTests
     }
 
     [Fact]
+    public async Task Les_copies_du_jeu_de_chaque_profil_qui_a_repondu_sont_relevees()
+    {
+        // What lets an uninstalled copy leave the list while its profile
+        // keeps another one (Discord, 13/12/2026).
+        var adb = new StatefulAdb();
+        var service = new DofusInstanceService(adb, new AndroidUserService(adb));
+
+        _ = await service.DiscoverOnDeviceAsync(Device(), CancellationToken.None);
+
+        Assert.Equal(["com.ankama.dofustouch"], service.GamesByProfile["MATERIEL123"][999]);
+        Assert.Empty(service.GamesByProfile["MATERIEL123"][0]);
+    }
+
+    [Fact]
+    public async Task Un_profil_arrete_ne_releve_pas_ses_copies()
+    {
+        var adb = new ProfilsAdb("""
+            Users:
+            	UserInfo{0:Alice Martin:4c13} running
+            	UserInfo{999:XSpace:801010}
+            """);
+
+        var service = new DofusInstanceService(adb, new AndroidUserService(adb));
+
+        _ = await service.DiscoverOnDeviceAsync(Device(), CancellationToken.None);
+
+        Assert.DoesNotContain(999, service.GamesByProfile["MATERIEL123"].Keys);
+    }
+
+    [Fact]
     public async Task Un_paquet_sans_rapport_n_est_pas_pris_pour_une_copie()
     {
         var adb = new FakeAdbClient()
@@ -423,6 +453,33 @@ public class DofusInstanceServiceTests
         var instances = await service.DiscoverOnDeviceAsync(Device(), CancellationToken.None);
 
         Assert.DoesNotContain(instances, i => i.PackageName == "com.aimp.player");
+    }
+
+    [Fact]
+    public async Task Une_application_choisie_desinstallee_est_relevee_pour_etre_oubliee()
+    {
+        // A DTCloner copy, renamed and added by "+", stayed listed once
+        // uninstalled and opened a black window (Discord, 13/12/2026).
+        var service = Service(PhoneWithPlayer());
+        service.ShownApps = [Player, Player with { UserId = 999 }];
+
+        _ = await service.DiscoverOnDeviceAsync(Device(), CancellationToken.None);
+
+        Assert.Equal([Player with { UserId = 999 }], service.MissingShownApps);
+    }
+
+    [Fact]
+    public async Task Une_application_choisie_d_un_profil_muet_n_est_pas_relevee()
+    {
+        var adb = new FakeAdbClient()
+            .FailShell("pm list packages")
+            .WithShell("pm list users", RealUsers);
+        var service = Service(adb);
+        service.ShownApps = [Player];
+
+        _ = await service.DiscoverOnDeviceAsync(Device(), CancellationToken.None);
+
+        Assert.Empty(service.MissingShownApps);
     }
 
     [Fact]
