@@ -17,6 +17,13 @@ French or Spanish, and the French one is what the Discord channel receives. The
 Keep each entry to one short line saying what the player gets; the why
 belongs in the commits and in `docs/DECISIONS.md`.
 
+## [Unreleased]
+
+### Changed
+
+- Android's adb tool is updated to platform-tools 37.0.4, downloaded from Google on first launch.
+- The tool that installs the iPhone window is updated to uv 0.14.0.
+
 ## [0.15.10] - 2026-12-13
 
 ### Fixed

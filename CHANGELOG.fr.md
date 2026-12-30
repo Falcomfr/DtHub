@@ -11,6 +11,13 @@ Les rubriques suivent celles de l'anglais : `### Ajouté`, `### Modifié`,
 Une entrée tient en une ligne courte qui dit ce que le joueur y gagne ; le
 pourquoi reste dans les commits et dans `docs/DECISIONS.md`.
 
+## [Unreleased]
+
+### Modifié
+
+- L'outil adb d'Android passe en platform-tools 37.0.4, téléchargé chez Google au premier lancement.
+- L'outil qui installe la fenêtre iPhone passe en uv 0.14.0.
+
 ## [0.15.10] - 2026-12-13
 
 ### Corrigé
